@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>Handoff — Movement of Nothing</title>
+  <style>
+    :root { color-scheme: light; --ink:#252822; --muted:#62685f; --paper:#f5f2ec; --line:#d7d7cc; --accent:#536c62; --warm:#b66c46; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 Georgia, 'Times New Roman', serif; }
+    a { color:inherit; text-underline-offset:.18em; }
+    .shell { max-width:1080px; margin:auto; padding:28px clamp(20px,5vw,64px) 72px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:1px solid var(--line); padding-bottom:18px; font:12px/1.4 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .brand { text-decoration:none; font-weight:650; }
+    .eyebrow { color:var(--accent); font:12px/1.5 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    main { max-width:760px; margin:clamp(64px,12vw,144px) auto 0; }
+    h1 { margin:.25em 0 .18em; font-size:clamp(48px,9vw,92px); font-weight:400; line-height:.98; letter-spacing:-.045em; }
+    .lead { max-width:630px; color:#454a43; font-size:clamp(20px,2.6vw,27px); line-height:1.45; }
+    .rule { width:64px; height:2px; background:var(--warm); margin:38px 0; }
+    .route { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:36px 0 42px; font:13px/1.4 system-ui,sans-serif; color:var(--muted); }
+    .route span { border:1px solid var(--line); border-radius:999px; padding:8px 12px; }
+    .route b { color:var(--warm); font-weight:500; }
+    h2 { margin:54px 0 12px; font-size:clamp(25px,4vw,35px); font-weight:400; letter-spacing:-.02em; }
+    p { max-width:68ch; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:24px 0; }
+    .card { border:1px solid var(--line); padding:20px; background:rgba(255,255,255,.24); }
+    .card h3 { margin:0 0 8px; font-size:19px; font-weight:400; }
+    .card p { margin:0; color:var(--muted); font-size:15px; }
+    .status { border-left:2px solid var(--accent); padding:5px 0 5px 18px; color:var(--muted); }
+    footer { border-top:1px solid var(--line); margin-top:72px; padding-top:18px; color:var(--muted); font:12px/1.6 system-ui,sans-serif; }
+    @media (max-width:560px) { .shell{padding-top:20px} header{align-items:flex-start} .grid{grid-template-columns:1fr} .route{gap:7px} }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="/">Movement of Nothing</a><a href="/presence">Presence ↗</a></header>
+    <main>
+      <p class="eyebrow">A map for entering the work</p>
+      <h1>Handoff</h1>
+      <p class="lead">A growing research programme, held open to reading, testing, criticism, and repair.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p>This work begins with a modest question: if anything is to be represented consistently, what must hold across difference, time, context, or change? The proposal is that this holding is promise-like. From there, the project studies what follows for formal systems, action, care, and shared life.</p>
+      <div class="route" aria-label="Proposed route through the work"><span>Nothing</span><b aria-hidden="true">→</b><span>distinction</span><b aria-hidden="true">→</b><span>relation</span><b aria-hidden="true">→</b><span>promise</span><b aria-hidden="true">→</b><span>care and repair</span></div>
+      <h2>How to read it</h2>
+      <p>Not every statement has the same standing. A proof, a design proposal, a suggestive correspondence, and an open question must remain visibly different. The work asks for inspection rather than belief; no one fragment is meant to carry the whole.</p>
+      <div class="grid">
+        <article class="card"><h3>Exact</h3><p>Formal proofs, executable checks, and directly inspectable results. Claims stay within what the evidence establishes.</p></article>
+        <article class="card"><h3>Structural</h3><p>Architectures and correspondences across domains. A shared pattern does not transfer proof from one domain to another.</p></article>
+        <article class="card"><h3>Open</h3><p>Questions and research directions whose required bridges remain unfinished. They stay open in the public account.</p></article>
+        <article class="card"><h3>Corrected</h3><p>Earlier routes may be preserved with dates and context so readers can see what changed and why.</p></article>
+      </div>
+      <h2>Four connected bodies of work</h2>
+      <div class="grid">
+        <article class="card"><h3>Foundations</h3><p>Nothing, consistency, reference, identity, and the conditions for a generative grammar.</p></article>
+        <article class="card"><h3>Mathematics and physics</h3><p>Definitions, proofs, models, simulations, assumptions, counterexamples, and unresolved bridges, kept in their proper registers.</p></article>
+        <article class="card"><h3>Intelligence and governance</h3><p>Promise-bounded action, context, visible cost, consent, trace, care, and repair as design questions.</p></article>
+        <article class="card"><h3>Writing and archive</h3><p>A reader-facing journey alongside source material, dated editions, research notes, and prior versions.</p></article>
+      </div>
+      <h2>What this does not claim</h2>
+      <p>This is not a completed theory of everything. It does not claim that all physics is derived, that AI alignment is solved, or that harmony is guaranteed. A mathematical result does not by itself establish a physical theory; a useful ethical proposal does not replace lived judgment, care, law, or science.</p>
+      <h2>Entering carefully</h2>
+      <p class="status">Read the claims in context. Follow their sources. Notice what remains unresolved. When something is corrected, preserve the trace and explain the repair.</p>
+      <p><a href="/presence">Continue to Presence</a></p>
+    </main>
+    <footer>Draft route · Handoff v0.1 · Research and editorial orientation · Not a statement that open research gates are closed</footer>
+  </div>
+</body>
+</html>
