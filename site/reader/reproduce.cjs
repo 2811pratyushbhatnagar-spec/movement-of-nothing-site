@@ -176,6 +176,63 @@ const Seed = (() => {
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Seed;
 
+// An ordered expression with one free input X. No evaluation of JavaScript strings.
+const Trace=(()=>{
+ const X='X', seed=['+',X,['R',X]];
+ const examples=[seed,['+',['R',X],X],['-',X,['R',X]],['+',X,X],['R',['R',X]]];
+ function pack(p){
+  if(p===X)return 's';
+  const [o,x,y]=p;
+  if(o==='R')return 'B⁻(s,'+pack(x)+')';
+  const pair='B⁺('+pack(x)+','+pack(y)+')';
+  return o==='+'?pair:'B⁻(R(s),'+pair+')';
+ }
+ function unpack(s){
+  if(s.length>4000)throw Error('Code exceeds 4,000 characters.');
+  let i=0;
+  function take(t){if(!s.startsWith(t,i))return false;i+=t.length;return true}
+  function need(t){if(!take(t))throw Error('Expected '+t+' at position '+(i+1))}
+  function parse(depth){
+   if(depth>14)throw Error('Description too deep.');
+   if(take('s'))return X;
+   if(take('B⁻(s,')){let x=parse(depth+1);need(')');return ['R',x]}
+   let minus=take('B⁻(R(s),');need('B⁺(');let a=parse(depth+1);need(',');let b=parse(depth+1);need(')');if(minus)need(')');return [minus?'-':'+',a,b]
+  }
+  const p=parse(0);if(i!==s.length)throw Error('Unexpected suffix.');return p
+ }
+ function apply(p,x){
+  if(p===X)return x;
+  let a=apply(p[1],x);
+  return p[0]==='R'?'R('+a+')':(p[0]==='+'?'B⁺(':'B⁻(')+a+','+apply(p[2],x)+')'
+ }
+ function run(index,k,self=false){
+  const code=pack(examples[index]),p=unpack(code),start=self?code:'s';
+  let x=start,ref=start,rows=[],first=null;
+  for(let i=0;i<=k;i++){
+   const raw=i?apply(p,x):x,prior=x;
+   x=Seed.normalize(raw);
+   if(i)ref=Seed.normalize('B⁺('+ref+',R('+ref+'))');
+   if(ref!==x&&first===null)first=i;
+   rows.push({i,prior,raw,x,ref,leaves:x.split('s').length-1});
+  }
+  return {code,rule:apply(p,'X'),roundtrip:pack(p)===code,first,rows}
+ }
+ function meanings(term){
+  return ['union','intersection'].flatMap(c=>[0,1].map(b=>({c,b,value:+Seed.read(term,c,b)})))
+ }
+ function check(){
+  let set=['X'];
+  for(let i=0;i<2;i++){let old=set;set=['X',...old.map(x=>['R',x])];for(let op of ['+','-'])for(let a of old)for(let b of old)set.push([op,a,b])}
+  for(let p of set){let c=pack(p);if(Seed.normalize(c)!==c||JSON.stringify(unpack(c))!==JSON.stringify(p))throw Error('Codec error')}
+  const a=run(0,10),baseline=Seed.run(10);
+  if(!a.rows.every((r,i)=>r.x===baseline[i].E&&r.x===baseline[i].e))throw Error('Replay failed');
+  if(run(1,2).first!==1||run(0,5,true).first!==null)throw Error('Control failed');
+  return {programs:set.length,replayed:a.rows.length,controlDivergesAt:1}
+ }
+ return Object.freeze({run,check,meanings,pack,unpack,apply});
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports.Trace=Trace;
+
 // Standalone finite checks. The same functions drive the browser and Node runs.
 function graphData(b){
  const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],d=[0,99,99,99];
@@ -224,7 +281,7 @@ function reproduce(){
  }
  check(distribution.join()==='4,36,24','Entropy totals');
  check(graphs.filter(g=>!g.stepsFromA.includes(null)).length===38,'Connected graphs');
- return {edition:'1.0',stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
+ return {edition:'1.1',selfTrace:Trace.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
 }
-if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce};
+if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace};
 if(typeof require==='function' && typeof module!=='undefined' && require.main===module)console.log(JSON.stringify(reproduce(),null,2));

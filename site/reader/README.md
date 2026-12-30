@@ -1,4 +1,4 @@
-# Movement of Nothing • Reproduction kit 1.0
+# Movement of Nothing • Reproduction kit 1.1
 
 Pratyush Bhatnagar · AI-assisted reading and research draft · 30 December 2026
 
@@ -38,3 +38,11 @@ Silence and exit code zero indicate a match. SHA256SUMS.txt covers every other f
 Keep a clean reference copy. Name the premise you are changing, predict one difference, run both versions and record the smallest example that disagrees. A changed model deserves its own result file. For reproduction reports include the edition, platform, exact input, expected and observed results and any changed assumptions. Share only material suitable for public review in the [project issue tracker](https://github.com/2811pratyushbhatnagar-spec/movement-of-nothing-site/issues).
 
 The kit contains public-facing material only. It excludes the private research library. No new licence or deployment is implied.
+
+## A rule as its own subject
+
+Choose **Self-trace**. At depth one, start with s and then with the encoded instruction. Switch the rule to swap the two positions. The ordered expression changes, while the Boolean readings cannot detect this swap. This separates structural equality from equality of observations. Set the observed bit to 1 and see which readings survive.
+
+The instruction syntax has one input X and three constructors, reversal and two ordered joins. The code uses s for X, B⁻(s, child) for reversal, B⁺(left,right) for a positive join and B⁻(R(s),B⁺(left,right)) for a negative join. Every code is already a normal term. The tags are disjoint. By structural induction, decoding an encoded tree recovers the same program. The reader supplies the decoding convention.
+
+The runner checks all 37 programs of height at most two, tests the swapped-order control, and compares the recovered original with both previous implementations through depth ten. This covers the update instruction, not the entire environment that interprets it.
