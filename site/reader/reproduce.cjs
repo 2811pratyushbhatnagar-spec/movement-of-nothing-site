@@ -1,0 +1,230 @@
+/* Movement of Nothing · finite symbolic experiment.
+ * See proof.md for the precise interpretation and its limits. No network or DOM.
+ */
+const Seed = (() => {
+  "use strict";
+  const PLUS = "B⁺", MINUS = "B⁻";
+  const opposite = op => op === PLUS ? MINUS : PLUS;
+  function limit(n, max) {
+    if (!Number.isInteger(n) || n < 0 || n > max) {
+      throw new RangeError("Choose an integer between 0 and " + max + ".");
+    }
+  }
+
+  // Hash-cons ordered tuples. Sharing is local to a computation, never global.
+  // Pointers, not expanded strings, represent shared subtrees during evaluation.
+  function arena() {
+    const table = new Map();
+    function make(op, left, right) {
+      const key = op + ":" + (left?.id ?? "") + ":" + (right?.id ?? "");
+      if (!table.has(key)) {
+        table.set(key, Object.freeze({id: table.size, op, left, right}));
+      }
+      return table.get(key);
+    }
+    const s = make("s");
+    const R = x => make("R", x);
+    const pair = (op, x, y) => make(op, x, y);
+    const rendered = new Map();
+    function print(t) {
+      if (rendered.has(t)) return rendered.get(t);
+      const value = t.op === "s" ? "s" : t.op === "R" ? "R(" + print(t.left) + ")" :
+        t.op + "(" + print(t.left) + "," + print(t.right) + ")";
+      rendered.set(t, value);
+      return value;
+    }
+    return {s, R, pair, print};
+  }
+
+  // Normalize a role term under an accumulated rejection parity.
+  // The minus case uses the derived law in proof.md, never a swap of arguments.
+  function normalizer(a) {
+    const cache = [new Map(), new Map()];
+    function visit(t, parity = 0) {
+      const found = cache[parity].get(t);
+      if (found) return found;
+      let out;
+      if (t.op === "s") out = parity ? a.R(a.s) : a.s;
+      else if (t.op === "R") out = visit(t.left, 1 - parity);
+      else out = a.pair(parity ? opposite(t.op) : t.op,
+                        visit(t.left, parity), visit(t.right, parity));
+      cache[parity].set(t, out);
+      return out;
+    }
+    return visit;
+  }
+
+  function countNodes(t) {
+    const seen = new Set();
+    function walk(node) {
+      if (!node || seen.has(node)) return;
+      seen.add(node);
+      walk(node.left);
+      walk(node.right);
+    }
+    walk(t);
+    return seen.size;
+  }
+
+  function run(k = 3) {
+    limit(k, 10);
+    const a = arena(), b = arena(), norm = normalizer(a);
+    let roleN = a.s, roleE = a.s;
+    // Independent oriented recursion. No normalizer calls or role-view inputs.
+    let orientedN = b.s, pos = b.s, neg = b.R(b.s);
+    const rows = [];
+    for (let i = 0; i <= k; i++) {
+      const N = a.print(norm(roleN)), E = a.print(norm(roleE));
+      const n = b.print(orientedN), e = b.print(pos);
+      rows.push({k: i, N, E, n, e, rawN: a.print(roleN), rawE: a.print(roleE),
+                 equal: N === n && E === e, nodes: countNodes(pos)});
+      if (i === k) break;
+      roleN = a.R(roleE);
+      roleE = a.pair(PLUS, roleE, roleN);
+      orientedN = neg;
+      [pos, neg] = [b.pair(PLUS, pos, neg), b.pair(MINUS, neg, pos)];
+    }
+    return rows;
+  }
+
+  // A finite round applies each operation once to the entire preceding set.
+  function branch(depth = 2) {
+    limit(depth, 3);
+    const a = arena(), norm = normalizer(a), all = new Set([a.s]);
+    const layers = [{depth: 0, added: 1, total: 1, terms: ["s"]}];
+    for (let i = 1; i <= depth; i++) {
+      const prior = [...all], terms = [];
+      function keep(t) {
+        if (all.has(t)) return;
+        all.add(t);
+        terms.push(a.print(t));
+      }
+      for (const x of prior) keep(norm(x, 1));
+      for (const x of prior) {
+        for (const y of prior) {
+          keep(a.pair(PLUS, x, y));
+          keep(a.pair(MINUS, x, y));
+        }
+      }
+      layers.push({depth: i, added: terms.length, total: all.size, terms});
+    }
+    return layers;
+  }
+
+  // Parse the displayed syntax as data. ASCII B+ and B- are accepted for typing.
+  function parse(input, a) {
+    if (typeof input !== "string") throw new TypeError("A term must be text.");
+    if (input.length > 65536) throw new RangeError("Term too long.");
+    const src = input.replace(/\s+/gu, "").replace(/B\+/gu, PLUS).replace(/B[-−]/gu, MINUS);
+    let at = 0;
+    function eat(char) {
+      if (src[at] !== char) throw new SyntaxError("Expected " + char + " at " + at);
+      at++;
+    }
+    function term(depth) {
+      if (depth > 128) throw new RangeError("Term nested too deeply.");
+      if (src[at] === "s") { at++; return a.s; }
+      if (src[at] === "R") {
+        at++;
+        eat("(");
+        const x = term(depth + 1);
+        eat(")");
+        return a.R(x);
+      }
+      const op = src.slice(at, at + 2);
+      if (op !== PLUS && op !== MINUS) throw new SyntaxError("Expected s, R or a bundle at " + at);
+      at += 2;
+      eat("(");
+      const left = term(depth + 1);
+      eat(",");
+      const right = term(depth + 1);
+      eat(")");
+      return a.pair(op, left, right);
+    }
+    const out = term(0);
+    if (at !== src.length) throw new SyntaxError("Unexpected suffix at " + at);
+    return out;
+  }
+
+  function normalize(term) {
+    const a = arena();
+    return a.print(normalizer(a)(parse(term, a)));
+  }
+
+  // Evaluate the input tree directly. This permits checking raw terms against
+  // normal forms in models which satisfy extra laws such as commutativity.
+  function read(term, context = "union", seed = 0) {
+    if (context !== "union" && context !== "intersection") throw new RangeError("Unknown context.");
+    limit(seed, 1);
+    const a = arena(), root = parse(term, a), memo = new Map();
+    const join = context === "union" ? PLUS : MINUS;
+    function evaluate(t) {
+      if (memo.has(t)) return memo.get(t);
+      let answer;
+      if (t.op === "s") answer = seed;
+      else if (t.op === "R") answer = 1 - evaluate(t.left);
+      else {
+        const x = evaluate(t.left), y = evaluate(t.right);
+        answer = t.op === join ? Math.max(x, y) : Math.min(x, y);
+      }
+      memo.set(t, answer);
+      return answer;
+    }
+    return String(evaluate(root));
+  }
+  return Object.freeze({run, branch, normalize, read});
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Seed;
+
+// Standalone finite checks. The same functions drive the browser and Node runs.
+function graphData(b){
+ const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],d=[0,99,99,99];
+ for(let k=0;k<3;k++) edges.forEach(([u,v],i)=>{if(b[i]){d[u]=Math.min(d[u],d[v]+1);d[v]=Math.min(d[v],d[u]+1)}});
+ const rank=new Set([0,2*b[1]+b[2],2*b[3]+b[4]]).size-1;
+ return {d,rank};
+}
+function reproduce(){
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const stages=Seed.run(10).map(t=>{
+  let leaves=t.E.split('s').length-1;
+  check(t.equal && leaves===2**t.k && t.nodes===2*t.k+1,'Stage '+t.k);
+  let polarity=Array.from(t.E.matchAll(/R\(s\)|s/g),m=>m[0]==='s'?0:1);
+  check(polarity.every((v,i)=>v===(i.toString(2).split('1').length-1)%2),'Address parity at '+t.k);
+  return {stage:t.k,leaves,bundles:leaves-1,distinctNodes:t.nodes};
+ });
+ let raw=['s'],counts=[1];
+ for(let n=1;n<=3;n++){
+  const p=raw;raw=['s',...p.map(x=>'R('+x+')')];
+  for(const op of ['B+','B-'])for(const x of p)for(const y of p)raw.push(op+'('+x+','+y+')');
+  counts.push(new Set(raw.map(x=>Seed.normalize(x))).size);
+ }
+ check(raw.length===2776 && counts.join()==='1,4,34,2314' && Seed.branch(3).every((x,i)=>x.total===counts[i]),'Term enumeration');
+ for(const x of raw){
+  const n=Seed.normalize(x);
+  for(const c of ['intersection','union'])for(const b of [0,1])
+   check(Seed.read(x,c,b)===Seed.read(n,c,b),'Reading '+x);
+ }
+ const graphs=[],distribution=[0,0,0],edges=['AB','AC','AD','BC','BD','CD'];
+ for(let mask=0;mask<64;mask++){
+  const b=edges.map((_,i)=>(mask>>i)&1),{d,rank}=graphData(b);
+  // Construct all 16 signed amplitudes directly in AB|CD order.
+  const s=Array.from({length:16},(_,i)=>{
+   const [A,B,C,D]=i.toString(2).padStart(4,'0').split('').map(Number);
+   return (-1)**(A*B*b[0]+A*C*b[1]+A*D*b[2]+B*C*b[3]+B*D*b[4]+C*D*b[5]);
+  });
+  // G = 16 times the reduced density matrix. Check the full flat spectrum.
+  const G=Array.from({length:4},(_,i)=>[0,1,2,3].map(j=>[0,1,2,3].reduce((v,k)=>v+s[4*i+k]*s[4*j+k],0)));
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)
+   check(G[i].reduce((v,a,k)=>v+a*G[k][j],0)===(16/2**rank)*G[i][j],'Spectrum at graph '+mask);
+  // Independent breadth-first distances.
+  let dist=[0,null,null,null],q=[0];
+  for(const v of q)edges.forEach((edge,i)=>{const x='ABCD'[v];if(b[i]&&edge.includes(x)){const u='ABCD'.indexOf(edge.replace(x,''));if(dist[u]===null){dist[u]=dist[v]+1;q.push(u)}}});
+  check(dist.every((v,i)=>(v??99)===d[i]),'Distance at '+mask);
+  distribution[rank]++;graphs.push({mask,edges:edges.filter((_,i)=>b[i]),stepsFromA:dist,entropyBits:rank});
+ }
+ check(distribution.join()==='4,36,24','Entropy totals');
+ check(graphs.filter(g=>!g.stepsFromA.includes(null)).length===38,'Connected graphs');
+ return {edition:'1.0',stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
+}
+if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce};
+if(typeof require==='function' && typeof module!=='undefined' && require.main===module)console.log(JSON.stringify(reproduce(),null,2));

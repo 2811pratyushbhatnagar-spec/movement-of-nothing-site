@@ -1,0 +1,1055 @@
+{
+  "edition": "1.0",
+  "stages": [
+    {
+      "stage": 0,
+      "leaves": 1,
+      "bundles": 0,
+      "distinctNodes": 1
+    },
+    {
+      "stage": 1,
+      "leaves": 2,
+      "bundles": 1,
+      "distinctNodes": 3
+    },
+    {
+      "stage": 2,
+      "leaves": 4,
+      "bundles": 3,
+      "distinctNodes": 5
+    },
+    {
+      "stage": 3,
+      "leaves": 8,
+      "bundles": 7,
+      "distinctNodes": 7
+    },
+    {
+      "stage": 4,
+      "leaves": 16,
+      "bundles": 15,
+      "distinctNodes": 9
+    },
+    {
+      "stage": 5,
+      "leaves": 32,
+      "bundles": 31,
+      "distinctNodes": 11
+    },
+    {
+      "stage": 6,
+      "leaves": 64,
+      "bundles": 63,
+      "distinctNodes": 13
+    },
+    {
+      "stage": 7,
+      "leaves": 128,
+      "bundles": 127,
+      "distinctNodes": 15
+    },
+    {
+      "stage": 8,
+      "leaves": 256,
+      "bundles": 255,
+      "distinctNodes": 17
+    },
+    {
+      "stage": 9,
+      "leaves": 512,
+      "bundles": 511,
+      "distinctNodes": 19
+    },
+    {
+      "stage": 10,
+      "leaves": 1024,
+      "bundles": 1023,
+      "distinctNodes": 21
+    }
+  ],
+  "rawTerms": 2776,
+  "normalForms": [
+    1,
+    4,
+    34,
+    2314
+  ],
+  "readingChecks": 11104,
+  "cut": "AB | CD",
+  "order": [
+    "AB",
+    "AC",
+    "AD",
+    "BC",
+    "BD",
+    "CD"
+  ],
+  "countsByEntropy": [
+    4,
+    36,
+    24
+  ],
+  "connected": 38,
+  "graphs": [
+    {
+      "mask": 0,
+      "edges": [],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 0
+    },
+    {
+      "mask": 1,
+      "edges": [
+        "AB"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        null,
+        null
+      ],
+      "entropyBits": 0
+    },
+    {
+      "mask": 2,
+      "edges": [
+        "AC"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        1,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 3,
+      "edges": [
+        "AB",
+        "AC"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 4,
+      "edges": [
+        "AD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 5,
+      "edges": [
+        "AB",
+        "AD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        null,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 6,
+      "edges": [
+        "AC",
+        "AD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 7,
+      "edges": [
+        "AB",
+        "AC",
+        "AD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 8,
+      "edges": [
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 9,
+      "edges": [
+        "AB",
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 10,
+      "edges": [
+        "AC",
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 11,
+      "edges": [
+        "AB",
+        "AC",
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 12,
+      "edges": [
+        "AD",
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 13,
+      "edges": [
+        "AB",
+        "AD",
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 14,
+      "edges": [
+        "AC",
+        "AD",
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 15,
+      "edges": [
+        "AB",
+        "AC",
+        "AD",
+        "BC"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 16,
+      "edges": [
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 17,
+      "edges": [
+        "AB",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        null,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 18,
+      "edges": [
+        "AC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        1,
+        null
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 19,
+      "edges": [
+        "AB",
+        "AC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 20,
+      "edges": [
+        "AD",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        null,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 21,
+      "edges": [
+        "AB",
+        "AD",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        null,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 22,
+      "edges": [
+        "AC",
+        "AD",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 23,
+      "edges": [
+        "AB",
+        "AC",
+        "AD",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 24,
+      "edges": [
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 25,
+      "edges": [
+        "AB",
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 26,
+      "edges": [
+        "AC",
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 27,
+      "edges": [
+        "AB",
+        "AC",
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 28,
+      "edges": [
+        "AD",
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 29,
+      "edges": [
+        "AB",
+        "AD",
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 30,
+      "edges": [
+        "AC",
+        "AD",
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 31,
+      "edges": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 32,
+      "edges": [
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 0
+    },
+    {
+      "mask": 33,
+      "edges": [
+        "AB",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        null,
+        null
+      ],
+      "entropyBits": 0
+    },
+    {
+      "mask": 34,
+      "edges": [
+        "AC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        1,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 35,
+      "edges": [
+        "AB",
+        "AC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 36,
+      "edges": [
+        "AD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        2,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 37,
+      "edges": [
+        "AB",
+        "AD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 38,
+      "edges": [
+        "AC",
+        "AD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 39,
+      "edges": [
+        "AB",
+        "AC",
+        "AD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 40,
+      "edges": [
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 41,
+      "edges": [
+        "AB",
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 42,
+      "edges": [
+        "AC",
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 43,
+      "edges": [
+        "AB",
+        "AC",
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 44,
+      "edges": [
+        "AD",
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 45,
+      "edges": [
+        "AB",
+        "AD",
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 46,
+      "edges": [
+        "AC",
+        "AD",
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 47,
+      "edges": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 48,
+      "edges": [
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 49,
+      "edges": [
+        "AB",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 50,
+      "edges": [
+        "AC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 51,
+      "edges": [
+        "AB",
+        "AC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 52,
+      "edges": [
+        "AD",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 53,
+      "edges": [
+        "AB",
+        "AD",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 54,
+      "edges": [
+        "AC",
+        "AD",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 55,
+      "edges": [
+        "AB",
+        "AC",
+        "AD",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 56,
+      "edges": [
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 57,
+      "edges": [
+        "AB",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 58,
+      "edges": [
+        "AC",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 59,
+      "edges": [
+        "AB",
+        "AC",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 60,
+      "edges": [
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 61,
+      "edges": [
+        "AB",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "entropyBits": 2
+    },
+    {
+      "mask": 62,
+      "edges": [
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    },
+    {
+      "mask": 63,
+      "edges": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "stepsFromA": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "entropyBits": 1
+    }
+  ]
+}

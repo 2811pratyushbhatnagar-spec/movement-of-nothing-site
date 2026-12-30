@@ -1,0 +1,40 @@
+# Movement of Nothing • Reproduction kit 1.0
+
+Pratyush Bhatnagar · AI-assisted reading and research draft · 30 December 2026
+
+## Start in a browser
+
+Extract the ZIP and open **index.html**. No server, account or connection is required. The book begins with recognition. Choose Symbolic seed to step through the recursion, Relations to change the graph, or Run checks to repeat the calculations and save a JSON record. External references and the issue tracker require a connection.
+
+Try `R(B-(s,R(s)))` in the seed. Its ordered normal form is `B⁺(R(s),s)`. The union reading yields 1 and the intersection reading yields 0. Enter your own expression and change the starting bit. Equal results in one model need not mean equal expressions.
+
+## Reproduce from a terminal
+
+With Node.js 22 or 24 in the extracted folder, run
+
+```sh
+node --test engine.test.cjs
+node reproduce.cjs
+```
+
+Tested on Node 24. No npm packages are needed. The tests use engine.js. The standalone runner embeds the same engine and prints all results as JSON. It exits with an error if an invariant fails. Compare with results.json, the reference run, or the browser export. For a direct comparison run
+
+```sh
+node -e "require('node:assert/strict').deepEqual(require('./reproduce.cjs').reproduce(),require('./results.json'))"
+```
+
+Silence and exit code zero indicate a match. SHA256SUMS.txt covers every other file in the kit. Check with sha256sum -c SHA256SUMS.txt where available. File integrity and scientific validity are separate questions.
+
+## Reading the output
+
+- The nine tests include an independent enumeration of raw terms. proof.md states the assumptions and the argument for all finite stages.
+- The runner checks stages 0–10, term heights 0–3 and every labelled simple graph on four points. A stage follows one recursive path. A height bounds the whole grammar.
+- The six low-to-high bits of mask select AB, AC, AD, BC, BD, CD. Each graph records its active edges, unweighted distances from A in A–D order (null means unreachable), and entropy in bits across AB | CD for the indicated equal-amplitude graph state.
+- Compare masks 33 (siblings) and 51 (one bit apart). They use the same four leaf addresses and different adjacency rules. The two rejection equations leave this choice free. Neither metric nor physical interaction has been derived from the seed.
+- Expected entropy counts at 0, 1 and 2 bits are 4, 36 and 24. The reader explains the independent matrix calculation.
+
+## Extend carefully
+
+Keep a clean reference copy. Name the premise you are changing, predict one difference, run both versions and record the smallest example that disagrees. A changed model deserves its own result file. For reproduction reports include the edition, platform, exact input, expected and observed results and any changed assumptions. Share only material suitable for public review in the [project issue tracker](https://github.com/2811pratyushbhatnagar-spec/movement-of-nothing-site/issues).
+
+The kit contains public-facing material only. It excludes the private research library. No new licence or deployment is implied.
