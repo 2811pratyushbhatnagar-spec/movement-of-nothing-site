@@ -1,10 +1,10 @@
-# Movement of Nothing • Reproduction kit 1.3
+# Movement of Nothing • Reproduction kit 1.4
 
 Pratyush Bhatnagar · AI-assisted reading and research draft · 30 December 2026
 
 ## Start in a browser
 
-Extract the ZIP and open **index.html**. No server, account or connection is required. The book begins with recognition. Choose Symbolic seed to step through the recursion, Relations to change the graph, or Run checks to repeat the calculations and save a JSON record. External references and the issue tracker require a connection.
+Extract the ZIP and open **index.html**. No server, account or connection is required. The book begins with recognition. Choose Run to step through the recursion, Investigate or Relations to change the graph, or Verify to repeat the calculations and save a JSON record. External references and the issue tracker require a connection.
 
 Try `R(B-(s,R(s)))` in the seed. Its ordered normal form is `B⁺(R(s),s)`. The union reading yields 1 and the intersection reading yields 0. Enter your own expression and change the starting bit. Equal results in one model need not mean equal expressions.
 
@@ -49,7 +49,7 @@ The runner checks all 37 programs of height at most two, tests the swapped-order
 
 ## Who reads the rule?
 
-Choose **Read the reader** on the opening screen. First compare the original question with the nested pair. Switch to Boolean answers and select reader 04. The two ordered trees differ although the four Boolean answers agree. For the reasoning and the limits of this test, see the final section of proof.md.
+Choose **Read the reader** on the opening screen. First compare the original question with the nested pair. Switch to Boolean answers and select reader 04. The two ordered trees differ although the four Boolean answers agree. For the reasoning and the limits of this test, see the interpreter discussion in proof.md.
 
 In reproduce.cjs the interpreter object exports table, loadTable, fold, observe, match, probes and check. For example, run this from the kit folder.
 
@@ -66,3 +66,9 @@ To run a fixed example from the terminal, use
     node -e "const {Recognition:R,Interpreter:I}=require('./reproduce.cjs'); const a=I.observe(R.probe,23); console.log(a,R.recover(a),R.predict(a,I.probes[0]))"
 
 See proof.md for the scope and minimum-size argument. The JSON field recognition includes the cumulative raw program counts and numbers of distinguishing probes at heights zero through three. The profiles group readers by their answers to the two Boolean tests.
+
+## Investigate and apply
+
+Run Models.check() from the exported Models object or inspect models in results.json. Dynamics keys give F(0) followed by F(1). For Models.model(mask) the low bit gives B⁺(0,0), then 01, 10, 11 in ascending bit order. The browser prints these outputs from left to right. Models.access([12,3,0],9) recovers parity by combining the first two tests. Replace 3 with 2 and both parities occur equally often. Models.graph(41,0,1) selects the path, AB | CD and parity flip. See proof.md for all four arguments.
+
+For the offline worksheet choose Apply or use these prompts on paper. Name the decision and deadline. Record observations and sources separately from interpretations. Leave room for uncertainty and privacy. Identify costs, decision authority and a real way to decline. Name an objection and a repair. Choose a small next step or stop. State when enough is enough and what would reopen the question. Keep completed sheets private.

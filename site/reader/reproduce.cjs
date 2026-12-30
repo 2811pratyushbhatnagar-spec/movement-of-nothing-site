@@ -378,6 +378,71 @@ const Recognition=(()=>{
  return Object.freeze({probe,recover,predict,classes,check});
 })();
 
+// Explicitly chosen models of the symbolic laws, linear observations, and graph states.
+const Models=(()=>{
+ const bits=(x,n=4)=>x.toString(2).padStart(n,'0');
+ const parity=x=>[...bits(x)].reduce((a,b)=>a^Number(b),0);
+ function model(mask){
+  const plus=(x,y)=>(mask>>(2*x+y))&1;
+  const minus=(x,y)=>1-plus(1-x,1-y);
+  const path=b=>{const a=[b];for(let k=0;k<6;k++)a.push(plus(a[k],1-a[k]));return a};
+  return {plus,minus,path,map:[plus(0,1),plus(1,0)]}
+ }
+ function access(rows,x){
+  const span=new Map([[0,[]]]);
+  rows.forEach((r,i)=>{for(const [key,v] of [...span])if(!span.has(key^r))span.set(key^r,[...v,i+1])});
+  const read=z=>rows.map(y=>parity(z&y)).join('');
+  const fibre=Array.from({length:16},(_,i)=>i).filter(z=>read(z)===read(x));
+  return {fibre,observed:read(x),witness:span.get(15),rank:Math.log2(span.size)}
+ }
+ const cuts=['ABCD','ACBD','ADBC'],edges=['AB','AC','AD','BC','BD','CD'];
+ function graph(mask,cut,phase){
+  const order=cuts[cut],edge=(a,b)=>mask>>edges.indexOf([order[a],order[b]].sort().join(''))&1;
+  const M=[edge(0,2),edge(0,3),edge(1,2),edge(1,3)];
+  const rank=(M[0]*M[3]^M[1]*M[2])?2:Number(M.some(Boolean));
+  let S=Array.from({length:16},(_,i)=>{
+   const on=order.split('').filter((_,j)=>i&(8>>j));
+   let p=phase*parity(i);
+   edges.forEach(([a,b],k)=>{if(on.includes(a)&&on.includes(b))p+=mask>>k&1});
+   return (-1)**p
+  });
+  const t=[0,1,2,3],G=t.map(i=>t.map(j=>t.reduce((v,k)=>v+S[i*4+k]*S[j*4+k],0)));
+  const checked=t.every(i=>t.every(j=>t.reduce((v,k)=>v+G[i][k]*G[k][j],0)===(16>>rank)*G[i][j]));
+  return {mask,cut:order.slice(0,2)+' | '+order.slice(2),phase,rank,M,S,checked}
+ }
+ function check(){
+  const dynamics={'00':0,'01':0,'10':0,'11':0};let tested=0,known=0;
+  for(let i=0;i<16;i++){
+   let {plus,minus,map}=model(i);
+   for(let x of [0,1])for(let y of [0,1]){
+    if(1-plus(x,y)!==minus(1-x,1-y)||1-minus(x,y)!==plus(1-x,1-y))throw Error('Dual law');
+   }
+   dynamics[map.join('')]++;
+  }
+  if(!Object.values(dynamics).every(n=>n===4))throw Error('Dynamics count');
+  for(let h=0;h<=3;h++)for(let i=0;i<16**h;i++){
+   const rows=Array.from({length:h},(_,j)=>i>>(4*j)&15),r=access(rows,0),groups=new Map();
+   for(let x=0;x<16;x++){
+    const v=bits(x),out=rows.map(row=>[...bits(row)].reduce((z,b,k)=>z+Number(b)*Number(v[k]),0)%2).join('');
+    if(!groups.has(out))groups.set(out,[0,0]);
+    groups.get(out)[[...v].filter(b=>b==='1').length%2]++;
+   }
+   if(groups.size!==2**r.rank)throw Error('Rank');
+   for(let [a,b] of groups.values())if(r.witness?a*b!==0:a!==b)throw Error('Access map '+i);
+   if(r.witness){if(r.witness.reduce((s,j)=>s^rows[j-1],0)!==15)throw Error('Witness');known++}tested++;
+  }
+  if(tested!==4369||known!==1523)throw Error('Access count');
+  const spectra=[];
+  for(let mask=0;mask<64;mask++)for(let c=0;c<3;c++)for(let phase of [0,1]){
+   const g=graph(mask,c,phase);
+   if(!g.checked)throw Error('Graph spectrum '+mask);
+   spectra.push([mask,g.cut,phase,g.rank]);
+  }
+  return {dynamics,access:{tested,known,balanced:tested-known},columns:['mask','cut','linear phase','entropy in bits'],spectra}
+ }
+ return Object.freeze({model,access,graph,check,parity,bits,cuts,edges});
+})();
+
 // Standalone finite checks. The same functions drive the browser and Node runs.
 function graphData(b){
  const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],d=[0,99,99,99];
@@ -426,7 +491,7 @@ function reproduce(){
  }
  check(distribution.join()==='4,36,24','Entropy totals');
  check(graphs.filter(g=>!g.stepsFromA.includes(null)).length===38,'Connected graphs');
- return {edition:'1.3',selfTrace:Trace.check(),interpreter:Interpreter.check(),recognition:Recognition.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
+ return {edition:'1.4',models:Models.check(),selfTrace:Trace.check(),interpreter:Interpreter.check(),recognition:Recognition.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
 }
-if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace,Interpreter,Recognition};
+if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace,Interpreter,Recognition,Models};
 if(typeof require==='function' && typeof module!=='undefined' && require.main===module)console.log(JSON.stringify(reproduce(),null,2));
