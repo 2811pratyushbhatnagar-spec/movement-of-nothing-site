@@ -233,6 +233,80 @@ const Trace=(()=>{
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports.Trace=Trace;
 
+// Finite interpreter identification. Table bits describe choices; the traversal is supplied.
+const Interpreter=(()=>{
+ const X='X',rx=['R',X];
+ const probes=[['+',X,rx],['-',X,rx],['+',X,['-',X,rx]],['R',['R',X]],['+',X,X]];
+ const ids=Array.from({length:32},(_,i)=>i);
+ function table(id){
+  if(!ids.includes(id))throw RangeError('Unknown table');
+  let leaf=i=>(id>>i)&1?'R(s)':'s';
+  return 'B⁺('+leaf(0)+',B⁺(B⁺('+leaf(1)+','+leaf(2)+'),B⁺('+leaf(3)+','+leaf(4)+')))';
+ }
+ function loadTable(code){
+  const m=/^B⁺\((s|R\(s\)),B⁺\(B⁺\((s|R\(s\)),(s|R\(s\))\),B⁺\((s|R\(s\)),(s|R\(s\))\)\)\)$/.exec(code);
+  if(!m||m[0]!==code)throw SyntaxError('Invalid table');
+  return m.slice(1).map(v=>v!=='s');
+ }
+ // Walk the encoded instruction directly, consuming a constructor before each descent.
+ function fold(code,input,settings,log){
+  if(typeof code!=='string'||code.length>4000||typeof input!=='string'||input.length>8192)throw RangeError('Input too large');
+  const [skip,pflip,pswap,mflip,mswap]=loadTable(settings);
+  let i=0,work=0;
+  function take(token){if(!code.startsWith(token,i))return false;i+=token.length;return true}
+  function need(token){if(!take(token))throw SyntaxError('Expected '+token+' at '+i)}
+  function walk(depth){
+   if(depth>14)throw RangeError('Instruction too deep');
+   let tag,out;
+   if(take('s')){tag='X';out=input}
+   else if(take('B⁻(s,')){tag='R';let x=walk(depth+1);need(')');out=skip?x:'R('+x+')'}
+   else{
+    let neg=take('B⁻(R(s),');need('B⁺(');let a=walk(depth+1);need(',');let b=walk(depth+1);need(')');if(neg)need(')');
+    tag=neg?'B⁻':'B⁺';
+    if(neg?mswap:pswap)[a,b]=[b,a];
+    out=((neg?!mflip:pflip)?'B⁻':'B⁺')+'('+a+','+b+')'
+   }
+   work+=out.length;if(work>250000)throw RangeError('Expansion too large');
+   if(log)log.push({tag,out});return out
+  }
+  let raw=walk(0);if(i!==code.length)throw SyntaxError('Unexpected suffix');
+  return Seed.normalize(raw)
+ }
+ function observe(p,id,bitOnly=false){
+  let t=fold(Trace.pack(p),'s',table(id));
+  return bitOnly?Trace.meanings(t).map(m=>m.value).join(''):t
+ }
+ function match(progs,target,bitOnly=false){
+  const want=progs.map(p=>observe(p,target,bitOnly));
+  return ids.filter(i=>progs.every((p,j)=>observe(p,i,bitOnly)===want[j]))
+ }
+ function check(){
+  const fail=m=>{throw Error(m)};
+  let set=[X];
+  for(let height=1;height<=2;height++){let prev=set;set=[X,...prev.map(a=>['R',a])];for(let op of ['+','-'])for(let a of prev)for(let b of prev)set.push([op,a,b])}
+  let checks=0;
+  for(let p of set)for(let x of ['s','R(s)','B⁻(R(s),s)',Trace.pack(p)]){
+   if(fold(Trace.pack(p),x,table(0))!==Seed.normalize(Trace.apply(p,x)))fail('Independent traversal');
+   checks++;
+  }
+  const remaining=probes.map(p=>match([p],0).length);
+  if(remaining.join()!=='4,4,1,32,16')fail('Identification counts');
+  for(let id of ids){
+   if(Seed.normalize(table(id))!==table(id))fail('Table normalization');
+   if(!loadTable(table(id)).every((v,i)=>Number(v)===((id>>i)&1)))fail('Table readback');
+   for(let p of set)if(observe(p,id,true)!==observe(p,id^20,true))fail('Order visibility');
+  }
+  let x='s';for(let row of Seed.run(10)){
+   if(x!==row.E)fail('Replay');
+   if(row.k<10)x=fold(Trace.pack(probes[0]),x,table(0));
+  }
+  const all=match(set,0,true);
+  if(all.join()!=='0,4,16,20')fail('Commutative ambiguity');
+  return {tables:32,foldComparisons:checks,orderedSurvivors:remaining,booleanSurvivors:all,orderChecks:ids.length*set.length}
+ }
+ return Object.freeze({table,loadTable,fold,observe,match,probes,check});
+})();
+
 // Standalone finite checks. The same functions drive the browser and Node runs.
 function graphData(b){
  const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],d=[0,99,99,99];
@@ -281,7 +355,7 @@ function reproduce(){
  }
  check(distribution.join()==='4,36,24','Entropy totals');
  check(graphs.filter(g=>!g.stepsFromA.includes(null)).length===38,'Connected graphs');
- return {edition:'1.1',selfTrace:Trace.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
+ return {edition:'1.2',selfTrace:Trace.check(),interpreter:Interpreter.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
 }
-if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace};
+if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace,Interpreter};
 if(typeof require==='function' && typeof module!=='undefined' && require.main===module)console.log(JSON.stringify(reproduce(),null,2));

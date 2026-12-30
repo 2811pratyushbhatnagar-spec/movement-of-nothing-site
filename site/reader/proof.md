@@ -109,3 +109,32 @@ Run `node --test engine.test.cjs` from the directory containing [the implementat
 | `Seed.branch(d)` | Layers 0 through d, up to 3. Each layer contains its depth, added count, cumulative total and newly introduced terms. |
 | `Seed.normalize(term)` | Canonical expression. Use s, R(s), B⁺(x,y) or B⁻(x,y) with actual terms in place of x and y. ASCII B+ and B- work too. |
 | `Seed.read(term, context, bit)` | A string, 0 or 1. Choose `union` or `intersection` and a numeric starting bit, default 0. |
+
+
+## Can the two laws interpret a coded instruction?
+
+Take the free ordered term model modulo the two rejection laws. Let L count occurrences of the mark, even when subtrees are shared in memory. Reversal leaves L unchanged and each binary bundle adds the L values of its children. Each rewrite preserves L in either direction, including when applied in a larger context.
+
+**Boundary result.** No fixed term U(c,x) in these constructors can evaluate all encoded unary programs on all inputs, returning their ordinary term results. This applies to any coding c of a program as a closed term independent of x, with no extra decoder applied to the result.
+
+Indeed, by induction on U,
+
+    L(U(c,x)) = a L(c) + b L(x) + d
+
+where a and b are the occurrences of the two variables and d counts literal marks. For each fixed program, compare x = s and x = B⁺(s,s). The difference is b. The identity program requires b = 1. The copy program B⁺(X,X) requires b = 2. A single term cannot meet both requirements. This argument concerns fixed expressions. It permits a different expression per program, and leaves open what is possible with additional operations, a different relation of equality or a separate decoding process.
+
+### A sufficient extension
+
+Use the reader's four program tags. The input slot is s. Reversal has code B⁻(s, child). A positive join has code B⁺(left,right). A negative join has code B⁻(R(s), B⁺(left,right)). On this restricted set of codes the four patterns are disjoint. The interpreter reads the outer pattern and descends to strictly smaller instruction subtrees. For the reference table it substitutes the input at every slot, reverses the result for a reversal tag and combines child results in the indicated order for a join. This terminates on finite well-formed codes and agrees with ordinary substitution by structural induction. The software enforces resource limits.
+
+A table is encoded by B⁺(u,B⁺(B⁺(a,b),B⁺(c,d))). In order these flags say to skip reversal, change positive sign, swap positive arguments, change negative sign, swap negative arguments. Each flag is s for 0 or R(s) for 1. Read the first flag as the least significant bit. This encodes a policy for a traversal. The traversal itself, tag meanings and common normalizer are explicit assumptions.
+
+### Identification at input s
+
+Among these 32 tables the reference is 00. With the instruction B⁺(X,R(X)), the exact ordered normal form fixes the first three flags and does not exercise either negative flag. The same four tables agree under any number of iterations of that instruction, since the current input is data, never decoded as a new instruction.
+
+Try B⁺(X,B⁻(X,R(X))). The outer children have sizes one and two, fixing the outer order. Their parent fixes the outer sign. The inner sign is visible, and its children must be s followed by R(s), which fixes the use of reversal and inner order. Thus a single probe identifies table 00 within the specified family. An arbitrary interpreter could still imitate the target on those inputs.
+
+For a Boolean comparison use both values of s in both dual readings. At each join, either OR or AND gives the same answer after swapping children. Induction shows that neither order flag can ever be observed with these tests. For the reference table the positive probe yields 1100 and the negative one yields 0011. Skipping reversal would give 0101 for each. With reversal established, exchanging either sign changes the relevant probe. Thus exactly four tables agree with 00 on all Boolean observations in this family.
+
+The checks compare an independent direct traversal against substitution on 37 programs and four inputs, confirm reference replay through depth ten and test simultaneous swaps across all 32 tables and 37 programs. The arbitrary-depth conclusions above rely on the arguments, not on a finite sample.

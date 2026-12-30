@@ -1,9 +1,27 @@
 {
-  "edition": "1.1",
+  "edition": "1.2",
   "selfTrace": {
     "programs": 37,
     "replayed": 11,
     "controlDivergesAt": 1
+  },
+  "interpreter": {
+    "tables": 32,
+    "foldComparisons": 148,
+    "orderedSurvivors": [
+      4,
+      4,
+      1,
+      32,
+      16
+    ],
+    "booleanSurvivors": [
+      0,
+      4,
+      16,
+      20
+    ],
+    "orderChecks": 1184
   },
   "stages": [
     {

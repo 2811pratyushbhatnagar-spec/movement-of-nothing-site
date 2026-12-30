@@ -1,4 +1,4 @@
-# Movement of Nothing • Reproduction kit 1.1
+# Movement of Nothing • Reproduction kit 1.2
 
 Pratyush Bhatnagar · AI-assisted reading and research draft · 30 December 2026
 
@@ -46,3 +46,13 @@ Choose **Self-trace**. At depth one, start with s and then with the encoded inst
 The instruction syntax has one input X and three constructors, reversal and two ordered joins. The code uses s for X, B⁻(s, child) for reversal, B⁺(left,right) for a positive join and B⁻(R(s),B⁺(left,right)) for a negative join. Every code is already a normal term. The tags are disjoint. By structural induction, decoding an encoded tree recovers the same program. The reader supplies the decoding convention.
 
 The runner checks all 37 programs of height at most two, tests the swapped-order control, and compares the recovered original with both previous implementations through depth ten. This covers the update instruction, not the entire environment that interprets it.
+
+## Who reads the rule?
+
+Choose **Read the reader** on the opening screen. First compare the original question with the nested pair. Switch to Boolean answers and select reader 04. The two ordered trees differ although the four Boolean answers agree. For the reasoning and the limits of this test, see the final section of proof.md.
+
+In reproduce.cjs the interpreter object exports table, loadTable, fold, observe, match, probes and check. For example, run this from the kit folder.
+
+    node -e "const I=require('./reproduce.cjs').Interpreter; console.log(I.match([I.probes[0]],0), I.match([I.probes[2]],0))"
+
+For the actual ordered original probe the two negative flags are free, giving [0,8,16,24]. The nested result is [0]. The four survivors for all Boolean tests are [0,4,16,20].
