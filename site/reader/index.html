@@ -1,0 +1,753 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Movement of Nothing · The Gap That Reveals</title>
+<style>
+*{box-sizing:border-box}body{background:#faf8f1;color:#202e30;margin:0 auto;max-width:1250px;padding:0 5%;font:18px/1.65 Georgia,serif}nav,footer,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px}nav,footer{padding:21px 0;border-bottom:1px solid #bcbfb6;font:14px system-ui}nav a:first-child{margin-right:auto;font:bold 20px Georgia}a{color:#205e60;text-underline-offset:4px}nav a,.row{text-decoration:none;color:inherit}a:hover,nav .on{color:#a43e23;text-decoration:underline}footer{margin-top:64px;border-top:1px solid #bcbfb6;color:#526361}main{min-height:75vh}h1,h2,h3{font-weight:400;line-height:1.08;letter-spacing:-.038em}h1{font-size:clamp(46px,6vw,84px);margin:22px 0}h2{font-size:clamp(29px,4vw,45px)}h3{font-size:26px}small,.label,button,input,select,summary,.button{font:14px/1.45 system-ui}small{color:#526361}.label{font:600 11px/1.55 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#995032}section{margin:50px 0}p{max-width:68ch}.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:5% 0;gap:3%}.hero h1{font-size:clamp(62px,8.2vw,110px);line-height:.94;letter-spacing:-.063em}.hero p,.lead{font-size:clamp(21px,2vw,26px);line-height:1.45;color:#3b5152}.hero svg{width:100%}button,input,select,.button{background:transparent;padding:11px 15px;border:1px solid #889690;color:inherit;border-radius:3px;max-width:100%}button,.button,summary{cursor:pointer}button:hover,.button{background:#1a4948;color:white;text-decoration:none}.button:hover{color:white;background:#923d26}.row{display:grid;grid-template-columns:55px 1fr auto;gap:15px;align-items:center;border-top:1px solid #c4c9bf;padding:19px 0;font-size:clamp(20px,2.3vw,31px);line-height:1.24}.article{max-width:760px;margin:55px auto;font-size:21px;overflow-wrap:anywhere}.article h1{font-size:clamp(39px,5vw,63px)}.article h3{margin-top:50px}.article p{margin:1.2em 0}.article .flex{margin-top:46px;justify-content:space-between}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:#efeee6;padding:24px;min-width:0;margin:18px 0}.blue{color:#195c93}.violet{color:#70408e}pre,code{font:15px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{max-height:300px;overflow:auto}details{border-top:1px solid #bbc5b9;padding:18px 0}summary{font-size:17px;color:#205e60}input[type=range]{accent-color:#225759;width:min(90%,420px)}.shelf{overflow-wrap:anywhere}.shelf .row{font-size:20px}.tags{font:13px/1.6 system-ui;color:#596861}.doc{font:17px/1.7 Georgia;overflow-wrap:anywhere}.doc table{display:block;overflow:auto;font-size:15px;border-collapse:collapse}.doc td,.doc th{border:1px solid #babeb8;padding:7px}.doc h1,.doc h2{font-size:31px}.doc pre{max-height:none}.doc img{max-width:100%}.doc blockquote{border-left:2px solid #c96445;padding-left:18px;margin-left:0}#graphic{width:100%;max-height:250px}.wide{flex:1;min-width:180px}.accent{color:#a2442a}#top{margin-left:auto}@media(max-width:750px){.hero,.split{display:block}.hero svg{max-height:270px;margin-top:24px}.row{grid-template-columns:30px 1fr auto;gap:8px}nav{gap:12px}nav a:first-child{width:100%}.panel{padding:15px}.article{font-size:19px}.hero{padding-top:40px}}@media print{nav,footer,button,.button{display:none}pre{max-height:none}}
+main:focus{outline:none}.controls{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;align-items:center}.controls label,#sheet label{font:16px/1.6 system-ui}#sheet label{display:block;margin:22px 0}textarea{display:block;width:100%;padding:12px;background:#fffdf8;border:1px solid #829490;font:18px/1.5 Georgia;color:inherit;resize:vertical}.paper{display:none}nav{gap:12px 18px}nav a{padding:6px 0}select{font-size:16px}input[type=checkbox]{width:18px;height:18px;accent-color:#205e60}h1,.hero h1{overflow-wrap:anywhere}@media(max-width:450px){.hero h1{font-size:14vw}nav{gap:4px 14px}}@media print{textarea,#sheet~.flex,details:not([open]){display:none}.paper{display:block;min-height:3em;white-space:pre-wrap;border-bottom:1px solid #999}#sheet label{break-inside:avoid}}</style><nav><a href="#home">◯ &nbsp; Movement of Nothing</a><a href="#encounter">Encounter</a><a href="#book">Read</a><a href="#seed">Run</a><a href="#investigate">Investigate</a><a href="#apply">Apply</a><a href="#express">Express</a><a href="#verify">Verify</a></nav>
+<main id="page" tabindex="-1"></main><footer>Pratyush Bhatnagar · AI-assisted editorial draft · 30 December 2026 · v1.4 <a href="#" id="top">Back to start ↑</a></footer>
+
+<script id="runner">/* Movement of Nothing · finite symbolic experiment.
+ * See proof.md for the precise interpretation and its limits. No network or DOM.
+ */
+const Seed = (() => {
+  "use strict";
+  const PLUS = "B⁺", MINUS = "B⁻";
+  const opposite = op => op === PLUS ? MINUS : PLUS;
+  function limit(n, max) {
+    if (!Number.isInteger(n) || n < 0 || n > max) {
+      throw new RangeError("Choose an integer between 0 and " + max + ".");
+    }
+  }
+
+  // Hash-cons ordered tuples. Sharing is local to a computation, never global.
+  // Pointers, not expanded strings, represent shared subtrees during evaluation.
+  function arena() {
+    const table = new Map();
+    function make(op, left, right) {
+      const key = op + ":" + (left?.id ?? "") + ":" + (right?.id ?? "");
+      if (!table.has(key)) {
+        table.set(key, Object.freeze({id: table.size, op, left, right}));
+      }
+      return table.get(key);
+    }
+    const s = make("s");
+    const R = x => make("R", x);
+    const pair = (op, x, y) => make(op, x, y);
+    const rendered = new Map();
+    function print(t) {
+      if (rendered.has(t)) return rendered.get(t);
+      const value = t.op === "s" ? "s" : t.op === "R" ? "R(" + print(t.left) + ")" :
+        t.op + "(" + print(t.left) + "," + print(t.right) + ")";
+      rendered.set(t, value);
+      return value;
+    }
+    return {s, R, pair, print};
+  }
+
+  // Normalize a role term under an accumulated rejection parity.
+  // The minus case uses the derived law in proof.md, never a swap of arguments.
+  function normalizer(a) {
+    const cache = [new Map(), new Map()];
+    function visit(t, parity = 0) {
+      const found = cache[parity].get(t);
+      if (found) return found;
+      let out;
+      if (t.op === "s") out = parity ? a.R(a.s) : a.s;
+      else if (t.op === "R") out = visit(t.left, 1 - parity);
+      else out = a.pair(parity ? opposite(t.op) : t.op,
+                        visit(t.left, parity), visit(t.right, parity));
+      cache[parity].set(t, out);
+      return out;
+    }
+    return visit;
+  }
+
+  function countNodes(t) {
+    const seen = new Set();
+    function walk(node) {
+      if (!node || seen.has(node)) return;
+      seen.add(node);
+      walk(node.left);
+      walk(node.right);
+    }
+    walk(t);
+    return seen.size;
+  }
+
+  function run(k = 3) {
+    limit(k, 10);
+    const a = arena(), b = arena(), norm = normalizer(a);
+    let roleN = a.s, roleE = a.s;
+    // Independent oriented recursion. No normalizer calls or role-view inputs.
+    let orientedN = b.s, pos = b.s, neg = b.R(b.s);
+    const rows = [];
+    for (let i = 0; i <= k; i++) {
+      const N = a.print(norm(roleN)), E = a.print(norm(roleE));
+      const n = b.print(orientedN), e = b.print(pos);
+      rows.push({k: i, N, E, n, e, rawN: a.print(roleN), rawE: a.print(roleE),
+                 equal: N === n && E === e, nodes: countNodes(pos)});
+      if (i === k) break;
+      roleN = a.R(roleE);
+      roleE = a.pair(PLUS, roleE, roleN);
+      orientedN = neg;
+      [pos, neg] = [b.pair(PLUS, pos, neg), b.pair(MINUS, neg, pos)];
+    }
+    return rows;
+  }
+
+  // A finite round applies each operation once to the entire preceding set.
+  function branch(depth = 2) {
+    limit(depth, 3);
+    const a = arena(), norm = normalizer(a), all = new Set([a.s]);
+    const layers = [{depth: 0, added: 1, total: 1, terms: ["s"]}];
+    for (let i = 1; i <= depth; i++) {
+      const prior = [...all], terms = [];
+      function keep(t) {
+        if (all.has(t)) return;
+        all.add(t);
+        terms.push(a.print(t));
+      }
+      for (const x of prior) keep(norm(x, 1));
+      for (const x of prior) {
+        for (const y of prior) {
+          keep(a.pair(PLUS, x, y));
+          keep(a.pair(MINUS, x, y));
+        }
+      }
+      layers.push({depth: i, added: terms.length, total: all.size, terms});
+    }
+    return layers;
+  }
+
+  // Parse the displayed syntax as data. ASCII B+ and B- are accepted for typing.
+  function parse(input, a) {
+    if (typeof input !== "string") throw new TypeError("A term must be text.");
+    if (input.length > 65536) throw new RangeError("Term too long.");
+    const src = input.replace(/\s+/gu, "").replace(/B\+/gu, PLUS).replace(/B[-−]/gu, MINUS);
+    let at = 0;
+    function eat(char) {
+      if (src[at] !== char) throw new SyntaxError("Expected " + char + " at " + at);
+      at++;
+    }
+    function term(depth) {
+      if (depth > 128) throw new RangeError("Term nested too deeply.");
+      if (src[at] === "s") { at++; return a.s; }
+      if (src[at] === "R") {
+        at++;
+        eat("(");
+        const x = term(depth + 1);
+        eat(")");
+        return a.R(x);
+      }
+      const op = src.slice(at, at + 2);
+      if (op !== PLUS && op !== MINUS) throw new SyntaxError("Expected s, R or a bundle at " + at);
+      at += 2;
+      eat("(");
+      const left = term(depth + 1);
+      eat(",");
+      const right = term(depth + 1);
+      eat(")");
+      return a.pair(op, left, right);
+    }
+    const out = term(0);
+    if (at !== src.length) throw new SyntaxError("Unexpected suffix at " + at);
+    return out;
+  }
+
+  function normalize(term) {
+    const a = arena();
+    return a.print(normalizer(a)(parse(term, a)));
+  }
+
+  // Evaluate the input tree directly. This permits checking raw terms against
+  // normal forms in models which satisfy extra laws such as commutativity.
+  function read(term, context = "union", seed = 0) {
+    if (context !== "union" && context !== "intersection") throw new RangeError("Unknown context.");
+    limit(seed, 1);
+    const a = arena(), root = parse(term, a), memo = new Map();
+    const join = context === "union" ? PLUS : MINUS;
+    function evaluate(t) {
+      if (memo.has(t)) return memo.get(t);
+      let answer;
+      if (t.op === "s") answer = seed;
+      else if (t.op === "R") answer = 1 - evaluate(t.left);
+      else {
+        const x = evaluate(t.left), y = evaluate(t.right);
+        answer = t.op === join ? Math.max(x, y) : Math.min(x, y);
+      }
+      memo.set(t, answer);
+      return answer;
+    }
+    return String(evaluate(root));
+  }
+  return Object.freeze({run, branch, normalize, read});
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Seed;
+
+// An ordered expression with one free input X. No evaluation of JavaScript strings.
+const Trace=(()=>{
+ const X='X', seed=['+',X,['R',X]];
+ const examples=[seed,['+',['R',X],X],['-',X,['R',X]],['+',X,X],['R',['R',X]]];
+ function pack(p){
+  if(p===X)return 's';
+  const [o,x,y]=p;
+  if(o==='R')return 'B⁻(s,'+pack(x)+')';
+  const pair='B⁺('+pack(x)+','+pack(y)+')';
+  return o==='+'?pair:'B⁻(R(s),'+pair+')';
+ }
+ function unpack(s){
+  if(s.length>4000)throw Error('Code exceeds 4,000 characters.');
+  let i=0;
+  function take(t){if(!s.startsWith(t,i))return false;i+=t.length;return true}
+  function need(t){if(!take(t))throw Error('Expected '+t+' at position '+(i+1))}
+  function parse(depth){
+   if(depth>14)throw Error('Description too deep.');
+   if(take('s'))return X;
+   if(take('B⁻(s,')){let x=parse(depth+1);need(')');return ['R',x]}
+   let minus=take('B⁻(R(s),');need('B⁺(');let a=parse(depth+1);need(',');let b=parse(depth+1);need(')');if(minus)need(')');return [minus?'-':'+',a,b]
+  }
+  const p=parse(0);if(i!==s.length)throw Error('Unexpected suffix.');return p
+ }
+ function apply(p,x){
+  if(p===X)return x;
+  let a=apply(p[1],x);
+  return p[0]==='R'?'R('+a+')':(p[0]==='+'?'B⁺(':'B⁻(')+a+','+apply(p[2],x)+')'
+ }
+ function run(index,k,self=false){
+  const code=pack(examples[index]),p=unpack(code),start=self?code:'s';
+  let x=start,ref=start,rows=[],first=null;
+  for(let i=0;i<=k;i++){
+   const raw=i?apply(p,x):x,prior=x;
+   x=Seed.normalize(raw);
+   if(i)ref=Seed.normalize('B⁺('+ref+',R('+ref+'))');
+   if(ref!==x&&first===null)first=i;
+   rows.push({i,prior,raw,x,ref,leaves:x.split('s').length-1});
+  }
+  return {code,rule:apply(p,'X'),roundtrip:pack(p)===code,first,rows}
+ }
+ function meanings(term){
+  return ['union','intersection'].flatMap(c=>[0,1].map(b=>({c,b,value:+Seed.read(term,c,b)})))
+ }
+ function check(){
+  let set=['X'];
+  for(let i=0;i<2;i++){let old=set;set=['X',...old.map(x=>['R',x])];for(let op of ['+','-'])for(let a of old)for(let b of old)set.push([op,a,b])}
+  for(let p of set){let c=pack(p);if(Seed.normalize(c)!==c||JSON.stringify(unpack(c))!==JSON.stringify(p))throw Error('Codec error')}
+  const a=run(0,10),baseline=Seed.run(10);
+  if(!a.rows.every((r,i)=>r.x===baseline[i].E&&r.x===baseline[i].e))throw Error('Replay failed');
+  if(run(1,2).first!==1||run(0,5,true).first!==null)throw Error('Control failed');
+  return {programs:set.length,replayed:a.rows.length,controlDivergesAt:1}
+ }
+ return Object.freeze({run,check,meanings,pack,unpack,apply});
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports.Trace=Trace;
+
+// Finite interpreter identification. Table bits describe choices; the traversal is supplied.
+const Interpreter=(()=>{
+ const X='X',rx=['R',X];
+ const probes=[['+',X,rx],['-',X,rx],['+',X,['-',X,rx]],['R',['R',X]],['+',X,X]];
+ const ids=Array.from({length:32},(_,i)=>i);
+ function table(id){
+  if(!ids.includes(id))throw RangeError('Unknown table');
+  let leaf=i=>(id>>i)&1?'R(s)':'s';
+  return 'B⁺('+leaf(0)+',B⁺(B⁺('+leaf(1)+','+leaf(2)+'),B⁺('+leaf(3)+','+leaf(4)+')))';
+ }
+ function loadTable(code){
+  const m=/^B⁺\((s|R\(s\)),B⁺\(B⁺\((s|R\(s\)),(s|R\(s\))\),B⁺\((s|R\(s\)),(s|R\(s\))\)\)\)$/.exec(code);
+  if(!m||m[0]!==code)throw SyntaxError('Invalid table');
+  return m.slice(1).map(v=>v!=='s');
+ }
+ // Walk the encoded instruction directly, consuming a constructor before each descent.
+ function fold(code,input,settings,log){
+  if(typeof code!=='string'||code.length>4000||typeof input!=='string'||input.length>8192)throw RangeError('Input too large');
+  const [skip,pflip,pswap,mflip,mswap]=loadTable(settings);
+  let i=0,work=0;
+  function take(token){if(!code.startsWith(token,i))return false;i+=token.length;return true}
+  function need(token){if(!take(token))throw SyntaxError('Expected '+token+' at '+i)}
+  function walk(depth){
+   if(depth>14)throw RangeError('Instruction too deep');
+   let tag,out;
+   if(take('s')){tag='X';out=input}
+   else if(take('B⁻(s,')){tag='R';let x=walk(depth+1);need(')');out=skip?x:'R('+x+')'}
+   else{
+    let neg=take('B⁻(R(s),');need('B⁺(');let a=walk(depth+1);need(',');let b=walk(depth+1);need(')');if(neg)need(')');
+    tag=neg?'B⁻':'B⁺';
+    if(neg?mswap:pswap)[a,b]=[b,a];
+    out=((neg?!mflip:pflip)?'B⁻':'B⁺')+'('+a+','+b+')'
+   }
+   work+=out.length;if(work>250000)throw RangeError('Expansion too large');
+   if(log)log.push({tag,out});return out
+  }
+  let raw=walk(0);if(i!==code.length)throw SyntaxError('Unexpected suffix');
+  return Seed.normalize(raw)
+ }
+ function observe(p,id,bitOnly=false){
+  let t=fold(Trace.pack(p),'s',table(id));
+  return bitOnly?Trace.meanings(t).map(m=>m.value).join(''):t
+ }
+ function match(progs,target,bitOnly=false){
+  const want=progs.map(p=>observe(p,target,bitOnly));
+  return ids.filter(i=>progs.every((p,j)=>observe(p,i,bitOnly)===want[j]))
+ }
+ function check(){
+  const fail=m=>{throw Error(m)};
+  let set=[X];
+  for(let height=1;height<=2;height++){let prev=set;set=[X,...prev.map(a=>['R',a])];for(let op of ['+','-'])for(let a of prev)for(let b of prev)set.push([op,a,b])}
+  let checks=0;
+  for(let p of set)for(let x of ['s','R(s)','B⁻(R(s),s)',Trace.pack(p)]){
+   if(fold(Trace.pack(p),x,table(0))!==Seed.normalize(Trace.apply(p,x)))fail('Independent traversal');
+   checks++;
+  }
+  const remaining=probes.map(p=>match([p],0).length);
+  if(remaining.join()!=='4,4,1,32,16')fail('Identification counts');
+  for(let id of ids){
+   if(Seed.normalize(table(id))!==table(id))fail('Table normalization');
+   if(!loadTable(table(id)).every((v,i)=>Number(v)===((id>>i)&1)))fail('Table readback');
+   for(let p of set)if(observe(p,id,true)!==observe(p,id^20,true))fail('Order visibility');
+  }
+  let x='s';for(let row of Seed.run(10)){
+   if(x!==row.E)fail('Replay');
+   if(row.k<10)x=fold(Trace.pack(probes[0]),x,table(0));
+  }
+  const all=match(set,0,true);
+  if(all.join()!=='0,4,16,20')fail('Commutative ambiguity');
+  return {tables:32,foldComparisons:checks,orderedSurvivors:remaining,booleanSurvivors:all,orderChecks:ids.length*set.length}
+ }
+ return Object.freeze({table,loadTable,fold,observe,match,probes,check});
+})();
+
+// One observation determines the five choices in this particular family.
+const Recognition=(()=>{
+ const X='X',probe=['+',['R',X],['-',X,['+',X,X]]];
+ const ids=Array.from({length:32},(_,i)=>i);
+ function recover(answer){
+  // Inspect only the answer. No target id or lookup table is supplied.
+  if(typeof answer!=='string'||answer.length>64)throw Error('Expected one four-leaf answer');
+  let i=0;
+  function read(depth){
+   if(depth>3)throw Error('Unexpected depth');
+   for(const mark of ['R(s)','s'])if(answer.startsWith(mark,i)){i+=mark.length;return {mark}}
+   let sign=answer.slice(i,i+2);i+=2;
+   if(!['B⁺','B⁻'].includes(sign)||answer[i++]!=='(')throw Error('Expected a bundle');
+   const l=read(depth+1);if(answer[i++]!==',')throw Error('Expected comma');
+   const r=read(depth+1);if(answer[i++]!==')')throw Error('Expected closing parenthesis');
+   return {sign,l,r};
+  }
+  const root=read(0);
+  function split(t){
+   if(!t.sign||!!t.l.mark===!!t.r.mark)throw Error('Expected one leaf and one branch');
+   return t.l.mark?[false,t.l,t.r]:[true,t.r,t.l]
+  }
+  const [pSwap,leaf,mid]=split(root),[mSwap,next,last]=split(mid);
+  if(i!==answer.length||next.mark!=='s'||last.sign!==root.sign||last.l.mark!=='s'||last.r.mark!=='s')throw Error('Answer outside this model');
+  const flags=[leaf.mark==='s',root.sign==='B⁻',pSwap,mid.sign==='B⁺',mSwap];
+  const id=flags.reduce((n,b,j)=>n+(Number(b)<<j),0);
+  return {id,flags,table:Interpreter.table(id)}
+ }
+ function predict(answer,program,input='s'){
+  return Interpreter.fold(Trace.pack(program),input,recover(answer).table)
+ }
+ function classes(){
+  const m=new Map();
+  for(let i of ids){
+   const key=Interpreter.probes.slice(0,2).map(p=>Interpreter.observe(p,i,true)).join(' / ');
+   if(!m.has(key))m.set(key,[]);m.get(key).push(i)
+  }
+  return Object.fromEntries(m)
+ }
+ function check(){
+  let programs=[X],counts=[],winners=[],comparisons=0;
+  for(let h=0;h<=3;h++){
+   if(h){let prev=programs;programs=[X,...prev.map(x=>['R',x])];for(let op of ['+','-'])for(let x of prev)for(let y of prev)programs.push([op,x,y])}
+   counts.push(programs.length);
+   winners.push(programs.filter(p=>new Set(ids.map(i=>Interpreter.observe(p,i))).size===32).length)
+  }
+  for(let id of ids){
+   const answer=Interpreter.observe(probe,id),state=recover(answer);
+   if(state.id!==id)throw Error('Recovery '+id);
+   // Compare to a separately defined recursive interpretation on the raw program.
+   function expected(p){
+    if(p===X)return 's';
+    let a=expected(p[1]);
+    if(p[0]==='R')return (id&1)?a:'R('+a+')';
+    let b=expected(p[2]),plus=p[0]==='+';
+    if(id&(plus?4:16))[a,b]=[b,a];
+    return (plus!==!!(id&(plus?2:8))?'B⁺':'B⁻')+'('+a+','+b+')'
+   }
+   for(let p of programs){
+    if(JSON.stringify(p)===JSON.stringify(probe))continue;
+    if(Interpreter.fold(Trace.pack(p),'s',state.table)!==Seed.normalize(expected(p)))throw Error('Prediction '+id);
+    comparisons++
+   }
+  }
+  const profiles=classes();
+  if(winners.slice(0,3).some(Boolean)||!winners[3]||Object.values(profiles).map(g=>g.length).sort((a,b)=>a-b).join()!=='4,4,4,4,16')throw Error('Separation count');
+  return {probe:Trace.apply(probe,'X'),identified:32,counts,winners,comparisons,profiles}
+ }
+ return Object.freeze({probe,recover,predict,classes,check});
+})();
+
+// Explicitly chosen models of the symbolic laws, linear observations, and graph states.
+const Models=(()=>{
+ const bits=(x,n=4)=>x.toString(2).padStart(n,'0');
+ const parity=x=>[...bits(x)].reduce((a,b)=>a^Number(b),0);
+ function model(mask){
+  const plus=(x,y)=>(mask>>(2*x+y))&1;
+  const minus=(x,y)=>1-plus(1-x,1-y);
+  const path=b=>{const a=[b];for(let k=0;k<6;k++)a.push(plus(a[k],1-a[k]));return a};
+  return {plus,minus,path,map:[plus(0,1),plus(1,0)]}
+ }
+ function access(rows,x){
+  const span=new Map([[0,[]]]);
+  rows.forEach((r,i)=>{for(const [key,v] of [...span])if(!span.has(key^r))span.set(key^r,[...v,i+1])});
+  const read=z=>rows.map(y=>parity(z&y)).join('');
+  const fibre=Array.from({length:16},(_,i)=>i).filter(z=>read(z)===read(x));
+  return {fibre,observed:read(x),witness:span.get(15),rank:Math.log2(span.size)}
+ }
+ const cuts=['ABCD','ACBD','ADBC'],edges=['AB','AC','AD','BC','BD','CD'];
+ function graph(mask,cut,phase){
+  const order=cuts[cut],edge=(a,b)=>mask>>edges.indexOf([order[a],order[b]].sort().join(''))&1;
+  const M=[edge(0,2),edge(0,3),edge(1,2),edge(1,3)];
+  const rank=(M[0]*M[3]^M[1]*M[2])?2:Number(M.some(Boolean));
+  let S=Array.from({length:16},(_,i)=>{
+   const on=order.split('').filter((_,j)=>i&(8>>j));
+   let p=phase*parity(i);
+   edges.forEach(([a,b],k)=>{if(on.includes(a)&&on.includes(b))p+=mask>>k&1});
+   return (-1)**p
+  });
+  const t=[0,1,2,3],G=t.map(i=>t.map(j=>t.reduce((v,k)=>v+S[i*4+k]*S[j*4+k],0)));
+  const checked=t.every(i=>t.every(j=>t.reduce((v,k)=>v+G[i][k]*G[k][j],0)===(16>>rank)*G[i][j]));
+  return {mask,cut:order.slice(0,2)+' | '+order.slice(2),phase,rank,M,S,checked}
+ }
+ function check(){
+  const dynamics={'00':0,'01':0,'10':0,'11':0};let tested=0,known=0;
+  for(let i=0;i<16;i++){
+   let {plus,minus,map}=model(i);
+   for(let x of [0,1])for(let y of [0,1]){
+    if(1-plus(x,y)!==minus(1-x,1-y)||1-minus(x,y)!==plus(1-x,1-y))throw Error('Dual law');
+   }
+   dynamics[map.join('')]++;
+  }
+  if(!Object.values(dynamics).every(n=>n===4))throw Error('Dynamics count');
+  for(let h=0;h<=3;h++)for(let i=0;i<16**h;i++){
+   const rows=Array.from({length:h},(_,j)=>i>>(4*j)&15),r=access(rows,0),groups=new Map();
+   for(let x=0;x<16;x++){
+    const v=bits(x),out=rows.map(row=>[...bits(row)].reduce((z,b,k)=>z+Number(b)*Number(v[k]),0)%2).join('');
+    if(!groups.has(out))groups.set(out,[0,0]);
+    groups.get(out)[[...v].filter(b=>b==='1').length%2]++;
+   }
+   if(groups.size!==2**r.rank)throw Error('Rank');
+   for(let [a,b] of groups.values())if(r.witness?a*b!==0:a!==b)throw Error('Access map '+i);
+   if(r.witness){if(r.witness.reduce((s,j)=>s^rows[j-1],0)!==15)throw Error('Witness');known++}tested++;
+  }
+  if(tested!==4369||known!==1523)throw Error('Access count');
+  const spectra=[];
+  for(let mask=0;mask<64;mask++)for(let c=0;c<3;c++)for(let phase of [0,1]){
+   const g=graph(mask,c,phase);
+   if(!g.checked)throw Error('Graph spectrum '+mask);
+   spectra.push([mask,g.cut,phase,g.rank]);
+  }
+  return {dynamics,access:{tested,known,balanced:tested-known},columns:['mask','cut','linear phase','entropy in bits'],spectra}
+ }
+ return Object.freeze({model,access,graph,check,parity,bits,cuts,edges});
+})();
+
+// Standalone finite checks. The same functions drive the browser and Node runs.
+function graphData(b){
+ const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],d=[0,99,99,99];
+ for(let k=0;k<3;k++) edges.forEach(([u,v],i)=>{if(b[i]){d[u]=Math.min(d[u],d[v]+1);d[v]=Math.min(d[v],d[u]+1)}});
+ const rank=new Set([0,2*b[1]+b[2],2*b[3]+b[4]]).size-1;
+ return {d,rank};
+}
+function reproduce(){
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const stages=Seed.run(10).map(t=>{
+  let leaves=t.E.split('s').length-1;
+  check(t.equal && leaves===2**t.k && t.nodes===2*t.k+1,'Stage '+t.k);
+  let polarity=Array.from(t.E.matchAll(/R\(s\)|s/g),m=>m[0]==='s'?0:1);
+  check(polarity.every((v,i)=>v===(i.toString(2).split('1').length-1)%2),'Address parity at '+t.k);
+  return {stage:t.k,leaves,bundles:leaves-1,distinctNodes:t.nodes};
+ });
+ let raw=['s'],counts=[1];
+ for(let n=1;n<=3;n++){
+  const p=raw;raw=['s',...p.map(x=>'R('+x+')')];
+  for(const op of ['B+','B-'])for(const x of p)for(const y of p)raw.push(op+'('+x+','+y+')');
+  counts.push(new Set(raw.map(x=>Seed.normalize(x))).size);
+ }
+ check(raw.length===2776 && counts.join()==='1,4,34,2314' && Seed.branch(3).every((x,i)=>x.total===counts[i]),'Term enumeration');
+ for(const x of raw){
+  const n=Seed.normalize(x);
+  for(const c of ['intersection','union'])for(const b of [0,1])
+   check(Seed.read(x,c,b)===Seed.read(n,c,b),'Reading '+x);
+ }
+ const graphs=[],distribution=[0,0,0],edges=['AB','AC','AD','BC','BD','CD'];
+ for(let mask=0;mask<64;mask++){
+  const b=edges.map((_,i)=>(mask>>i)&1),{d,rank}=graphData(b);
+  // Construct all 16 signed amplitudes directly in AB|CD order.
+  const s=Array.from({length:16},(_,i)=>{
+   const [A,B,C,D]=i.toString(2).padStart(4,'0').split('').map(Number);
+   return (-1)**(A*B*b[0]+A*C*b[1]+A*D*b[2]+B*C*b[3]+B*D*b[4]+C*D*b[5]);
+  });
+  // G = 16 times the reduced density matrix. Check the full flat spectrum.
+  const G=Array.from({length:4},(_,i)=>[0,1,2,3].map(j=>[0,1,2,3].reduce((v,k)=>v+s[4*i+k]*s[4*j+k],0)));
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)
+   check(G[i].reduce((v,a,k)=>v+a*G[k][j],0)===(16/2**rank)*G[i][j],'Spectrum at graph '+mask);
+  // Independent breadth-first distances.
+  let dist=[0,null,null,null],q=[0];
+  for(const v of q)edges.forEach((edge,i)=>{const x='ABCD'[v];if(b[i]&&edge.includes(x)){const u='ABCD'.indexOf(edge.replace(x,''));if(dist[u]===null){dist[u]=dist[v]+1;q.push(u)}}});
+  check(dist.every((v,i)=>(v??99)===d[i]),'Distance at '+mask);
+  distribution[rank]++;graphs.push({mask,edges:edges.filter((_,i)=>b[i]),stepsFromA:dist,entropyBits:rank});
+ }
+ check(distribution.join()==='4,36,24','Entropy totals');
+ check(graphs.filter(g=>!g.stepsFromA.includes(null)).length===38,'Connected graphs');
+ return {edition:'1.4',models:Models.check(),selfTrace:Trace.check(),interpreter:Interpreter.check(),recognition:Recognition.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
+}
+if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace,Interpreter,Recognition,Models};
+if(typeof require==='function' && typeof module!=='undefined' && require.main===module)console.log(JSON.stringify(reproduce(),null,2));
+</script>
+<script>
+const entrances=[
+ ['Encounter','encounter','What did you hear when I said I couldn’t come?'],
+ ['Read','book','The Gap That Reveals · six parts, thirty chapters'],
+ ['Run','seed','Grow a tree from a mark and its reversal.'],
+ ['Investigate','investigate','Change a premise. See what survives.'],
+ ['Apply','apply','Work through a decision on a single sheet.'],
+ ['Express','express','A short piece for two voices.'],
+ ['Verify','verify','Repeat the calculations and report a discrepancy.']
+];
+function front(){
+ page.innerHTML='<div class="hero"><div><div class="label">'+(docs.length?'Private library · keep local':'Reading edition · 1.4')+'</div><h1>Movement<br>of <i>Nothing</i></h1><p>What can we recognise in another person without deciding who they must be?</p><div class="flex"><a class="button" href="#encounter">Start with a conversation →</a><a href="#seed">Run the seed</a><a href="#trace">Trace the rule</a><a href="#interpreter">Read the reader</a><a href="#recognise">Try a blind trial</a><a href="#verify">Verify results</a></div></div>'+cover()+'</div><h2>Seven ways in</h2>'+entrances.map(([a,b,c],i)=>row(num(i+1),a,b,c)).join('')+'<section><div class="label">Inside the experiment</div><p><a href="#trace">Self-trace</a> · <a href="#interpreter">Read the reader</a><a href="#recognise">Try a blind trial</a> · <a href="#recognise">Try a blind trial</a> · <a href="#trace">Self-trace</a><a href="#relations">Relations</a> · <a href="#evidence">Evidence</a><a href="#verify">Run checks</a></p></section>'+(docs.length?'<section><h2>Private working library</h2><a href="#paths">Six reading paths</a> · <a href="#library">Search '+docs.length+' entries</a> · <a href="#doc/pack">Portable method</a> · <a href="#doc/charter">Release charter</a><p>Eight conversation entries are partial. Check the originals before quoting. Review <a href="#doc/voice">Voice, stanzas 11–13</a> and <a href="#doc/later">the later ending</a> before deciding on a final text.</p></section>':'')
+}
+function prose(tag,title,body){
+ page.innerHTML='<article class="article"><div class="label">'+tag+'</div><h1>'+title+'</h1>'+body+'</article>'
+}
+function encounter(){
+ prose('Encounter · a fictional exchange','“I can’t come tonight.”',
+ '<p class="lead">Before the next message arrives, I have already written my reply. “You never show up.”</p><p>What did I actually hear? One sentence about tonight. I have turned a thing you do into a statement about who you are.</p><div class="panel">I am disappointed.<br>I do need help closing the hall.<br>I want to know whether to ask someone else.</div><p>These are three things I can say for myself. None of them tells me why you can’t come. What happens if I leave you room to keep that private?</p><p>“Thanks for letting me know. I’ll ask someone else about tonight. Would you like me to keep asking in future?”</p><p>You can say no. I still have a hall to close.</p><h2>Try it once</h2><p>Recall a sentence you almost answered. Repeat the words you heard. Then say what you added. If the distinction changes your reply, try the shorter reply silently. You can leave it unsent.</p><a href="#apply">Try the decision sheet →</a> · <a href="#part/0">Begin the book</a>')
+}
+function express(){
+ prose('Express · new editorial study for two voices','The spare key',
+ '<p class="lead">I left your name beside the door.<br>In pencil, you said.</p><p>I brought a rubber.<br>You brought the key.</p><p>For a while we stood there<br>passing the small brass weight<br>from palm to palm.</p><p>Who will close up?</p><p>Tonight, I will.</p><p>And tomorrow?</p><p>Leave the pencil.</p><hr><small>Written for this draft with AI assistance. Read alternate lines aloud, then exchange parts.</small><p><a href="#encounter">Return to the conversation →</a></p>')
+}
+const prompts=['What small decision is needed, and by when?','What did you observe? Name the source.','What interpretation have you added?','What is unknown or private? What difference could it make?','Who bears the cost? Who can decide, decline or withdraw?','What objection could change this? How could harm be repaired?','What is the smallest useful next step, including stopping? Who takes it?','What counts as enough? When should the decision reopen?'];
+function applySheet(){
+ const sample=['Cover tonight’s hall closing by 6 pm.','A volunteer texted “I can’t come tonight.” The rota still lists them.','I assumed they were leaving the team.','Their reason and future availability are unknown. Only tonight needs cover.','The coordinator can cancel. The backup may decline without giving a reason. Silence is no agreement.','An extra shift could be unfair. Offer paid cover from the existing budget. Correct the rota and apologise if someone was assigned without agreement.','The coordinator asks one backup privately. If nobody agrees by six, cancel and notify attendees.','Stop once cover is confirmed or cancellation communicated. Reopen if cover falls through. Discuss future shifts separately, by invitation.'];
+ prose('Apply · portable contact exercise','One decision at a time','<p>Use paper or type below. Skip anything sensitive. This page sends nothing and stores no answers. Leaving this page clears the fields. Saved files and prints may contain private details.</p><details><summary>Worked example · closing the hall</summary>'+sample.map((s,i)=>'<p><b>'+prompts[i]+'</b><br>'+s+'</p>').join('')+'</details><div id="sheet">'+prompts.map((q,i)=>'<label>'+num(i+1)+' · '+q+'<textarea autocomplete="off" rows="3" spellcheck="false"></textarea><span class="paper"></span></label>').join('')+'</div><div class="flex"><button class="button" id="take">Save plain text</button><button id="printSheet">Print sheet</button><button id="clearSheet">Clear answers</button></div><p><small>Adapted from the Portable Contact Package. A thinking aid. Filling this in cannot give anyone else’s consent.</small></p>')
+ const areas=[...document.querySelectorAll('#sheet textarea')];
+ for(const a of areas)a.oninput=()=>a.nextElementSibling.textContent=a.value;
+ $('take').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['One decision at a time · 1.4\n\n'+areas.map((e,i)=>prompts[i]+'\n'+e.value).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='decision.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ };
+ $('printSheet').onclick=()=>window.print();
+ $('clearSheet').onclick=()=>{if(window.confirm('Clear all answers?'))for(const a of areas){a.value='';a.oninput()}}
+}
+function investigate(){
+ const select=(id,name,values,index)=>'<label>'+name+' <select id="'+id+'">'+values.map((s,i)=>'<option '+(i===index?'selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+ const range=Array.from({length:16},(_,i)=>Models.bits(i)),idx=id=>$(id).selectedIndex;
+ prose('Investigate · four claims','What does the rule fix?',
+ '<h2>01 / Signs follow the address</h2><p>In the <a href="#seed">ordered tree</a>, left copies the sign and right flips it. Count the ones in the path. Even gives + and odd gives −. This is the Thue–Morse pattern. Doubling the leaves gives 2ᵏ − 1 joins at depth k. These Mersenne numbers need not be prime. Depth four gives 15.</p>'+
+ '<h2>02 / One syntax, four futures</h2><p>Choose a Boolean table for B⁺. Its four digits give outputs for 00, 01, 10, 11 in that order. R flips the bit. Set B⁻(x,y) = R(B⁺(Rx,Ry)). Now iterate F(x) = B⁺(x,Rx).</p>'+select('plusTable','B⁺',range,2)+'<pre class="panel" id="future" aria-live="polite"></pre><details><summary>Why are all four futures possible?</summary><p>On a common domain with total operations and R² = identity, applying R twice gives both dual laws. R(B⁺(x,y)) = B⁻(Rx,Ry) and R(B⁻(x,y)) = B⁺(Rx,Ry). For any desired F, prescribe B⁺(x,Rx) = F(x). Different x prescribe different input pairs. Fill the other entries freely. The syntax alone selects no unique dynamics.</p></details>'+
+ '<h2>03 / What can an observer recover?</h2><p>Each test counts the ones under its selected bits and returns 0 for even or 1 for odd. Compare the addresses giving the same readings. Change test 2 from 0011 to 0010.</p><div class="controls">'+select('addr','Address',range,9)+[12,3,0].map((v,i)=>select('test'+i,'Test '+(i+1),range,v)).join('')+'</div><pre class="panel" id="fibre" aria-live="polite"></pre><details><summary>Why exactly half, or all?</summary><p>If the masks combine by XOR to 1111, combine those answers to read total parity. Otherwise extend a basis of their span by 1111 and complete it to a basis. A linear functional that takes 1 on 1111 and 0 on all other basis vectors is dot product with an odd vector invisible to every test. XOR with that vector pairs opposite parities within each set of matching addresses. Equal counts give equal probabilities only under an appropriate distribution.</p></details>'+
+ '<h2>04 / Add a graph</h2><p>Give each address amplitude ¼. Flip its sign for every edge whose two ends are both 1. The optional parity flip changes each odd address again. Choose a cut to group bits into row and column pairs, both ordered 00, 01, 10, 11.</p><div class="controls">'+Models.edges.map((e,i)=>'<label><input type="checkbox" id="e'+i+'"> '+e+'</label>').join('')+'</div><div class="controls"><button id="pathGraph">Path</button><button id="completeGraph">All edges</button>'+select('cut','Cut',['AB | CD','AC | BD','AD | BC'],0)+'<label><input type="checkbox" id="linear"> Parity flip</label></div><pre id="signs" class="panel" aria-live="polite"></pre><p>The parity flip multiplies whole rows and columns by signs, preserving the spectrum of the reduced matrix. The edges, cut and amplitude convention are added assumptions. This calculation supplies no physical interaction law.</p><a href="#relations">Compare distances →</a> · <a href="#evidence">Evidence</a><a href="#verify">Run checks</a> · <a href="#verify">Run all checks</a>')
+ function update(){
+  const m=Models.model(idx('plusTable'));
+  $('future').textContent='B⁻  '+[0,1,2,3].map(i=>m.minus(i>>1,i&1)).join('')+'   ·   '+({'00':'constant zero','01':'identity','10':'flip','11':'constant one'})[m.map.join('')]+'\n'+[0,1].map(b=>m.path(b).join(' → ')).join('\n');
+  const f=Models.access([0,1,2].map(i=>idx('test'+i)),idx('addr'));
+  $('fibre').textContent='Readings '+f.observed+' · rank '+f.rank+'\n'+f.fibre.map(x=>Models.bits(x)+(Models.parity(x)?'−':'+')).join('  ')+'\n'+(f.witness?'Parity '+Models.parity(idx('addr'))+' from test '+f.witness.join(' XOR test '):'Balanced · '+f.fibre.length/2+' of each sign');
+  const g=Models.graph(Models.edges.reduce((n,e,i)=>n+($('e'+i).checked<<i),0),idx('cut'),+$('linear').checked);
+  $('signs').textContent=g.cut+' · mask '+g.mask+'\nSigns × 1/4\n'+[0,1,2,3].map(i=>g.S.slice(i*4,i*4+4).map(x=>x>0?'+':'−').join('  ')).join('\n')+'\nCrossing rows '+g.M.slice(0,2).join('')+' / '+g.M.slice(2).join('')+'\nBinary rank '+g.rank+' · entropy '+g.rank+' bits · '+(g.checked?'spectrum verified':'check failed')
+ }
+ function preset(mask){Models.edges.forEach((e,i)=>$('e'+i).checked=!!(mask>>i&1));update()}
+ page.querySelectorAll('select,input').forEach(e=>e.onchange=update);
+ $('pathGraph').onclick=()=>preset(41);$('completeGraph').onclick=()=>preset(63);preset(41)
+}
+
+function verifyPage(){
+page.innerHTML=`<article class="article">
+<div class="label">Reproduction guide · Edition 1.4</div><h1>Run the checks</h1>
+<p class="lead">Can two people agree on every symbol and still disagree about which points are neighbours?</p>
+<p>Try the <a href="#seed">seed</a> at stage 2. Read the four leaves from left to right as A, B, C, D. Their addresses are 00, 01, 10, 11 and their signs are + − − +. Keep these fixed throughout.</p>
+<h3>One tree, two neighbourhoods</h3>
+<p>Give each leaf a neighbour whenever the two share a parent. Now try a second rule. Connect addresses that differ in one bit. Both rules use only the same tree and its addresses. Select either one below to see the difference.</p>
+<div class="flex"><button id="siblings">Same parent</button><button id="cube">One bit apart</button></div>
+<div class="panel" id="counter" aria-live="polite"></div>
+<p>Neither rejection law mentions an edge. Even if we insist on connected graphs, we can connect consecutive addresses in reading order, or connect all pairs. The former gives a path and the latter gives a complete graph. The unchanged seed satisfies the same equations either way.</p>
+<p><b>Conclusion.</b> The two laws alone leave adjacency undetermined. A proposed selection rule has to explain which relationships it preserves and what would rule it out. This finite example leaves open whether a richer grammar could supply one.</p>
+<h3>Check every four-point graph</h3>
+<p>Six possible links give 64 labelled graphs. For each, we compare shortest paths with a second search and check the binary rank prediction against the actual 16 signed amplitudes of the chosen graph state. The interaction and the cut AB | CD are explicit inputs.</p>
+<button class="button" id="check">Run all checks →</button> <button id="export" disabled>Save results as JSON</button>
+<pre id="report" role="status">Ready. Everything runs on this device.</pre>
+<details><summary>Expected results and independent checks</summary>
+<p>At stages 0–10 both symbolic paths agree. The enumeration covers 2,776 raw terms and 2,314 normal forms through height three, with 11,104 comparisons across the two readings and two starting bits.</p>
+<p>Of 64 graphs, 38 are connected. The entropy counts for 0, 1 and 2 bits are 4, 36 and 24. A separate count comes from the 16 possible binary crossing matrices. One is zero. Six have two independent rows (three choices followed by two). The other nine have rank one. The two within-side edges multiply every count by four.</p>
+<p>Write S for the 4 × 4 sign matrix and G = SSᵀ. The reduced matrix is G/16 and its trace is one. For crossing rank r, we check G² = (16/2ʳ)G entry by entry with integers. This forces every nonzero eigenvalue of G/16 to equal 1/2ʳ. Entropy is therefore r bits.</p></details>
+<h3>Corrections and limits</h3><p>Edition 1.4 adds <a href="#investigate">four claim notes</a>. The book is an editorial reading of Pratyush Bhatnagar’s work. The decision sheet adapts his Portable Contact Package. The fictional exchange and poem are new draft material. The checks assess the calculations only.</p><p>To challenge a result, keep a copy, record the edition, input, expected answer and actual answer, and give the smallest example you can. <a href="https://github.com/2811pratyushbhatnagar-spec/movement-of-nothing-site/issues">Report a public issue</a> without personal details. If a claim fails, set it aside until corrected and retested.</p><p><a href="#interpreter">Inspect the 32 readers →</a> · <a href="#recognise">Blind trial →</a></p><h3>Take the experiment with you</h3>
+<p>Save the source and run <code>node reproduce.cjs</code> in its folder using Node.js 22 or 24. No package installation is needed. Compare the printed data with the browser export. A null distance means the point is unreachable.</p>
+<button id="code">Save runnable source</button>
+<p>To challenge a result, record the rule you changed, the smallest expression or edge list that exposes the difference, the expected answer and the actual answer. Remove private data before sharing a <a href="https://github.com/2811pratyushbhatnagar-spec/movement-of-nothing-site/issues">public issue</a>.</p>
+<p>These checks validate finite calculations. They leave the physical meaning of the graph and the ethical meaning of care to separate inquiry.</p>
+<div class="flex"><a href="#relations">Change the graph →</a><a href="#book">Return to the book</a></div></article>`;
+function choose(b){let {d,rank}=graphData(b);$('counter').textContent=['AB','AC','AD','BC','BD','CD'].filter((_,i)=>b[i]).join(' · ')+'   |   From A to D: '+(d[3]===99?'unreachable':d[3]+' steps')+'   |   Graph-state entropy: '+rank+' bits'}
+$('siblings').onclick=()=>choose([1,0,0,0,0,1]);$('cube').onclick=()=>choose([1,1,0,0,1,1]);$('siblings').click();
+let result;
+function save(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('check').onclick=()=>{try{result=reproduce();$('report').textContent='Passed · '+result.stages.length+' stages · '+result.rawTerms+' raw terms\nNormal forms by depth · '+result.normalForms.join(' → ')+'\nReading checks · '+result.readingChecks+'\nGraphs · '+result.graphs.length+' checked · '+result.connected+' connected\n0 / 1 / 2 bits · '+result.countsByEntropy.join(' / ')+'\nSelf-trace · '+result.selfTrace.programs+' programs recovered · '+result.selfTrace.replayed+' stages replayed\nInterpreter · '+result.interpreter.tables+' tables · '+result.interpreter.foldComparisons+' direct comparisons\nOrder tests · '+result.interpreter.orderChecks+' · Boolean survivors '+result.interpreter.booleanSurvivors.join(', ')+'\nBlind trial · '+result.recognition.identified+' tables recovered · '+result.recognition.comparisons+' predictions\nSeparating probes through height 3 · '+result.recognition.winners[3]+' of '+result.recognition.counts[3]+'\nBoolean tables · '+Object.values(result.models.dynamics).reduce((x,y)=>x+y,0)+'\nParity tests · '+result.models.access.known+' determined · '+result.models.access.balanced+' balanced\nGraph spectra · '+result.models.spectra.length;$('export').disabled=false}catch(e){$('report').textContent='Failed · '+e.message;$('export').disabled=true}};
+$('export').onclick=()=>save('results.json',JSON.stringify(result,null,2)+'\n');$('code').onclick=()=>save('reproduce.cjs',$('runner').textContent);
+}
+
+function tracePage(){
+page.innerHTML=`<article class="article"><div class="label">The seed as its own subject · Experiment 03</div><h1>Can a rule describe itself?</h1>
+<p class="lead">Write down a rule for making a pair. Fold the rule itself into a pair. Can a reader recover the instruction and use it again?</p>
+<p>Here X stands for whatever we hand to the rule. The original instruction keeps X on the left and puts its reversal on the right. The same symbols can carry the instruction or the result. The difference is how we read them.</p>
+<div class="panel"><label class="label" for="choice">1 &nbsp; Choose an instruction</label><br><select id="choice"><option>Keep X, then its reversal</option><option>Swap the two positions</option><option>Use a negative bundle</option><option>Keep two copies of X</option><option>Reverse twice</option></select><div id="codeview"></div>
+<details><summary>Read the code by hand</summary><p>A bare s represents the input slot X. A negative bundle with s on the left tells the reader to reverse the instruction on its right. A positive bundle joins its decoded children in order. To request a negative join, wrap a positive pair in a negative bundle with R(s) on the left.</p><p>The tags distinguish every case. Decoding s returns X. If decoding already recovers each child, the outer tag restores the correct parent. Induction gives exact recovery for every finite program in this syntax. The executable decoder limits input size and depth.</p></details></div>
+<label class="label" for="start">2 &nbsp; Hand the recovered rule a starting expression</label><br>
+<select id="start"><option>The original mark · s</option><option>The encoded instruction itself</option></select>
+<p id="startnote"></p><div class="flex"><button id="backstep" aria-label="Previous depth">−</button><label for="level" id="depthlabel"></label><input id="level" type="range" min="0" max="6" value="1" class="wide"><button id="forwardstep" aria-label="Next depth">+</button></div>
+<div id="live" aria-live="polite"></div>
+<h2>What can a reading tell us?</h2><p>Suppose we know only the final bit. Which possible readings survive? OR uses B⁺ as union and B⁻ as intersection. AND exchanges them. Both use R as complement.</p>
+<label for="observed">Observed answer &nbsp;</label><select id="observed"><option value="any">Unknown</option><option>0</option><option>1</option></select><div id="possible"></div>
+<p>This is a small compatibility experiment. A fact is forced here if every remaining reading agrees on it. The four possible readings were supplied in advance. They do not exhaust the meanings of the expression.</p>
+<a class="button" href="#interpreter">Which reader made this decision? →</a><h2>Where the circle stops</h2><p>The instruction is a term in the same language it acts on. A separate interpreter knows the tags. Feeding the code into the recovered rule produces a new expression, with no promise that it is itself valid code. Neither the interpreter nor the first mark emerged from absence.</p>
+<p>Depth counts nested applications at a fixed scope. Calling it elapsed time, or saying the process has produced an observer, would need another argument.</p>
+<div class="flex"><a href="#seed">See the two calculations</a><a href="#verify">Verify the replay</a></div><div id="sources"></div></article>`;
+function update(){
+ let i=$('choice').selectedIndex,k=+$('level').value,self=!!$('start').selectedIndex;
+ const a=Trace.run(i,k,self),v=a.rows[k];
+ $('codeview').innerHTML='<pre class="blue">Instruction   '+a.rule+'\n\nEncoded term  '+a.code+'</pre><div class="label">✓ Recovered and re-encoded exactly</div>';
+ $('startnote').textContent=self?'The code now plays two roles. It tells the reader what to do, and it is the object acted upon.':'For a first comparison use s. Then choose the instruction itself and look for its trace in the next pair.';
+ $('depthlabel').textContent='Depth '+k;$('backstep').disabled=!k;$('forwardstep').disabled=k===6;
+ const t=['Keep the previous whole on the left and reverse it on the right.','Put the reversal first. Ordered pairs remember which side it occupies.','Reverse the second child, but change the sign of the outer bundle.','Both children repeat the previous whole. Neither is reversed.','The outer two reversals cancel. The whole returns unchanged.'][i];
+ let stripes=Array.from(v.x.matchAll(/R\(s\)|s/g),m=>'<span style="flex:1;background:'+(m[0]==='s'?'#205e60':'#b45234')+'"></span>').join('');
+ $('live').innerHTML='<p>'+(k?t:'No instruction has been applied yet. This is the starting expression.')+'</p><div style="display:flex;height:32px;gap:1px" role="img" aria-label="Ordered leaf signs">'+stripes+'</div><small>'+v.leaves+' leaf occurrences · teal s · rust R(s)</small><div class="panel"><div class="label">3 &nbsp; Read the trace</div><pre class="blue">'+(k?'Input   '+v.prior+'\n\nApply   '+v.raw:'Start   '+v.x)+'</pre><pre class="violet">Reduced   '+v.x+'</pre><p class="tags">'+(a.first===null?'Agrees with the original instruction at every depth through '+k+'.':'First difference at depth '+a.first+'. The original would give the expression below at depth '+k+'.')+'</p>'+(a.first===null?'':'<pre>'+v.ref+'</pre>')+'</div>';
+ let obs=$('observed').value,ms=Trace.meanings(v.x),left=ms.filter(m=>obs==='any'||m.value===+obs);
+ let fixed=(f,name)=>new Set(left.map(f)).size===1?name+' = '+f(left[0]):name+' remains open';
+ $('possible').innerHTML='<div class="panel"><pre>'+ms.map(m=>(left.includes(m)?'✓  ':'×  ')+(m.c==='union'?'OR ':'AND')+'   s = '+m.b+'   →   '+m.value).join('\n')+'</pre>'+(left.length?left.length+' compatible. '+fixed(m=>m.c==='union'?'OR':'AND','Reading')+'. '+fixed(m=>m.b,'Starting bit')+'.':'No compatible reading. Revisit the assumptions or observation.')+'</div>';
+}
+$('choice').onchange=$('start').onchange=$('observed').onchange=$('level').oninput=update;
+$('forwardstep').onclick=()=>{$('level').stepUp();update()};$('backstep').onclick=()=>{$('level').stepDown();update()};update();
+if(docs.length)$('sources').innerHTML='<h3>Follow the source notes</h3>'+['gu','jo','run1','im','on'].map(k=>row('↗',docs.find(d=>d.keys.includes(k)).t,'doc/'+k)).join('')
+}
+
+function interpreterPage(){
+page.innerHTML=`<article class="article"><div class="label">Experiment 04 · Reading the reader</div>
+<h1>Who reads the rule?</h1>
+<p class="lead">Two readers have written the same answer on every page so far. How could you find out whether they follow the same instructions?</p>
+<p>Imagine that one reads a pair from right to left. If the two halves always look alike, watching longer will tell you little. Give the reader a pair whose halves differ.</p>
+<h3>Can the seed do the reading alone?</h3>
+<p>Ask for a single expression U that accepts a coded instruction and an input. It must return the input for X and two copies of it for B⁺(X,X).</p>
+<div class="panel"><div class="label">A test with two input sizes</div>
+<table style="width:100%;text-align:left;font-size:17px"><thead><tr><th>Instruction</th><th>1 leaf</th><th>2 leaves</th><th>Change</th></tr></thead><tbody><tr><td>X</td><td>1</td><td>2</td><td>+1</td></tr><tr><td>B⁺(X,X)</td><td>2</td><td>4</td><td>+2</td></tr></tbody></table></div>
+<p>Each time X occurs in a fixed expression, replacing a single leaf with a pair adds one leaf. Reversal preserves that count. Binding adds the counts of the two children. Changing the instruction can change its own size, but it cannot change the number of input slots in U.</p>
+<p>So U would have to contain both one input slot and two. No fixed term built only from the mark, reversal and the two bundles can do both in this ordered tree model.</p>
+<details><summary>Read the argument formally</summary><p>For fixed syntax U(c,x), induction gives L(U) = aL(c) + bL(x) + d. The coefficients count occurrences of the code variable c, input variable x and literal marks. Each permitted rewrite preserves L. Holding c fixed, the change as L(x) goes from 1 to 2 equals b. An evaluator for both instructions would require b = 1 and b = 2. This assumes code independent of x and output equality up to the stated rewrites. A different quotient, inspection operation or evaluation convention changes the problem.</p></details>
+<h2>Give the reader one new ability</h2>
+<p>Let it inspect the outer tag, visit the children and combine their answers. Now we can record its decisions. Here are 32 possible readers. Each either applies R or skips it. For each bundle it may switch the sign and may swap the children. Five yes-or-no choices give 32 tables.</p>
+<div class="panel"><div class="label">1 · Choose a question</div>
+<select id="question" style="width:100%;margin:12px 0" aria-label="Choose an instruction"><option>Original seed · B⁺(X,R(X))</option><option>Negative pair · B⁻(X,R(X))</option><option>Nested pair · B⁺(X,B⁻(X,R(X)))</option><option>Double reversal · R(R(X))</option><option>Two copies · B⁺(X,X)</option></select>
+<label><input type="checkbox" id="onlybits"> Compare only the four Boolean answers</label>
+<div id="answers" aria-live="polite"></div>
+<div id="readers" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px"></div>
+<p class="tags">Teal readers match reader 00. Select any number to inspect its choices. The outline marks your selection.</p></div>
+<div id="inspection"></div>
+<h3>What would distinguish them?</h3>
+<p>Reader 00 follows the original rules. With the original seed, four tables match it. The code never requests a negative join. Even if a negative sign appears during reduction, that sign comes from the shared normalizer. It tells us nothing about how a reader handles an explicit negative instruction.</p>
+<button id="distinguish">Try the nested pair →</button>
+<p>The inner pair puts a mark beside its reversal. The outer pair puts a single leaf beside a two-leaf branch. Now the two orders, the two signs and the handling of reversal are all visible. Only reader 00 matches its exact answer in this family.</p>
+<p>Switch to Boolean answers. Both OR and AND forget order. Flipping either ordering choice preserves every Boolean answer, however deep the program. The original and negative probes together fix the other three choices for reader 00. That leaves four indistinguishable tables under these readings.</p>
+<p><a class="button" href="#recognise">Identify a hidden reader →</a></p><h3>What has the seed recovered?</h3>
+<p>It can carry the program and the five choices as ordinary terms. A reader can recover these choices from a suitable observation if the candidate family and the comparison rule are known. The act of inspecting a tag, the coding convention and the meaning of a match still come from outside the original two laws.</p>
+<p>For a person, the lesson is a question. When two accounts agree, have we learned what matters to the other person, or have we only asked questions that cannot reveal the difference?</p>
+<div class="flex"><a href="#trace">Return to the instruction</a><a href="#verify">Repeat the checks</a></div>${docs.length?'<p><a href="#doc/jo">Self-Trace Gate</a> · <a href="#doc/im">Compatibility and meaning</a> · <a href="#doc/atlas">Atlas of indistinguishability</a></p>':''}</article>`;
+let selected=4;
+function show(){
+ let p=Interpreter.probes[$('question').selectedIndex],bits=$('onlybits').checked,ids=Interpreter.match([p],0,bits),code=Trace.pack(p),log=[],table=Interpreter.table(selected),out=Interpreter.fold(code,'s',table,log),base=Interpreter.observe(p,0);
+ $('answers').innerHTML='<h3 style="margin:20px 0 10px">'+ids.length+' of 32 match</h3><pre>Target   '+Interpreter.observe(p,0,bits)+'</pre>'+(bits?'<p class="tags">OR with s = 0, 1 then AND with s = 0, 1</p>':'');
+ $('readers').innerHTML=Array.from({length:32},(_,i)=>'<button aria-pressed="'+(i===selected)+'" aria-label="Reader '+num(i)+(ids.includes(i)?' matches':' differs')+'" style="padding:7px 0;background:'+(ids.includes(i)?'#205e60;color:white':'#faf8f1;color:#394848')+';'+(i===selected?'outline:3px solid #b45234;outline-offset:-3px':'')+'">'+num(i)+'</button>').join('');
+ Array.from($('readers').children).forEach((b,i)=>b.onclick=()=>{selected=i;show();$('readers').children[i].focus({preventScroll:true})});
+ const flags=Interpreter.loadTable(table),names=['Skip reversal','Flip positive sign','Swap positive children','Flip negative sign','Swap negative children'];
+ $('inspection').innerHTML='<div class="label">2 · Inspect reader '+num(selected)+'</div><h3>'+(ids.includes(selected)?'Agrees on this test':'Different answer')+'</h3><p>'+(names.filter((_,i)=>flags[i]).join(' · ')||'Use every operation in the written order.')+'</p><pre class="blue">Instruction   '+code+'\nReader table  '+table+'</pre><small>From left to right the five leaves encode skip R, flip +, swap +, flip −, swap −. A reversed leaf means yes.</small><pre class="violet">'+log.map((l,i)=>num(i+1)+'   '+l.tag+'   →   '+l.out).join('\n')+'</pre><pre>Reader 00   '+base+'\nReader '+num(selected)+'   '+out+'</pre>'+(out!==base&&ids.includes(selected)?'<p class="accent">The trees differ. The selected observations hide the difference.</p>':'');
+}
+$('question').onchange=$('onlybits').onchange=show;$('distinguish').onclick=()=>{$('question').selectedIndex=2;$('onlybits').checked=false;selected=16;show();$('question').focus()};show()}
+
+function recognisePage(){
+page.innerHTML=`<article class="article"><div class="label">Experiment 05 · A blind trial</div>
+<h1>One question for 32 readers</h1>
+<p class="lead">Someone has changed the rules. Can you recover all five choices from the shape of one answer?</p>
+<p>Each reader can skip reversal. At each kind of join, positive and negative, it can change the sign and swap the two children. Choose a hidden reader below or let the experiment pick one. The decoder sees only the resulting expression.</p>
+<div class="flex"><button id="shuffle">Pick a hidden reader</button><select id="who" aria-label="Choose a reader"><option value="">Hidden</option>${Array.from({length:32},(_,i)=>'<option value="'+i+'">Reader '+num(i)+'</option>').join('')}</select></div>
+<div class="panel"><div class="label">Question · X stands for s</div><pre id="probe"></pre><div class="label">Observed answer</div><div id="observedTree"></div><pre id="observedTerm"></pre></div>
+<p>Follow the longest branch. Which side holds the single leaf at the first fork? What about the second? Does the first single leaf carry a reversal?</p>
+<button class="button" id="decode">Recover the rule →</button>
+<div id="recovered" aria-live="polite"></div>
+<h2>Why four leaves?</h2>
+<p>Consider the readers who skip reversal. Every leaf then looks alike. Swapping two single leaves reveals nothing. Each of the two join signs needs its own fork with distinguishable children to expose its ordering choice.</p>
+<p>With three leaves, only the outer fork can have unequal branches. With four, a long branch gives us two such forks. Put a reversal on the first single leaf and all five choices leave separate traces.</p>
+<details><summary>Is this also the least possible depth?</summary><p>Yes, for a single ordered answer with one input symbol. At depth two or less, every join below the root has only leaf children once reversal is skipped. Only the root can expose an ordering choice. The example has depth three. It also uses the minimum eight syntax nodes: four leaves, three joins and one reversal.</p><p>Among 2,776 raw programs through depth three, 480 distinguish all 32 tables. Raw spellings count separately, because changing how a reader handles a sign can invalidate a rewrite made before the question is asked.</p></details>
+<h2>When evidence loses the answer</h2>
+<p>Keep only the four Boolean results instead of the tree. In the two readings, OR and AND both ignore child order. A reader that skips reversal always returns the starting bit, because every input is the same bit and combining it with itself preserves it.</p>
+<p>These are the five groups that no further question in this one-input language can split using just those four results. Each row shows the results for the positive and negative pair of X with R(X), followed by matching reader numbers.</p>
+<div id="families"></div>
+<p>For each group of four, the sign choices are visible but both order choices disappear. The group of sixteen also loses both signs. A new kind of observation can teach us something that more repetitions cannot.</p>
+<div class="panel"><div class="label">Scope</div><p>We supplied the family of readers, the shared input, the traversal and the comparison rule. The answer recovers a table inside this family. An unknown reader outside it could imitate that answer. A person's intentions cannot be inferred by this test.</p></div>
+<div class="flex"><a href="#interpreter">Inspect the readers</a><a href="#verify">Reproduce all trials</a></div></article>`;
+const fmt=x=>x?'yes':'no';let id,answer;
+function draw(s){
+ let pos=0,n=0,nodes=[],lines=[];
+ function parse(depth){
+  let v={y:24+depth*63},leaf=s[pos]==='s'||s[pos]==='R';
+  if(leaf){v.x=36+104*n++;v.label=s[pos]==='R'?'R(s)':'s';pos+=v.label.length}
+  else{v.label=s.slice(pos,pos+2);pos+=3;let a=parse(depth+1);pos++;let b=parse(depth+1);pos++;v.x=(a.x+b.x)/2;for(let c of [a,b])lines.push('<line x1="'+v.x+'" y1="'+v.y+'" x2="'+c.x+'" y2="'+c.y+'" stroke="#72837f" stroke-width="1.6"/>')}
+  nodes.push('<circle cx="'+v.x+'" cy="'+v.y+'" r="21" fill="'+(leaf?'#205e60':'#73406d')+'"/><text x="'+v.x+'" y="'+(v.y+5)+'" fill="white" font-size="16" text-anchor="middle">'+v.label+'</text>');return v
+ }
+ parse(0);return '<svg viewBox="0 0 384 240" style="width:100%;max-height:285px" role="img" aria-label="Ordered answer tree. Text follows.">'+lines.join('')+nodes.join('')+'</svg>'
+}
+function start(){
+ let next=$('who').value===''?Math.floor(Math.random()*32):+$('who').value;
+ if(next===id&&$('who').value==='')next=(id+1)%32;
+ id=next;answer=Interpreter.observe(Recognition.probe,id);$('probe').textContent=Trace.apply(Recognition.probe,'X');$('observedTerm').textContent=answer;$('observedTree').innerHTML=draw(answer);$('recovered').innerHTML='';$('decode').hidden=false;
+}
+$('who').onchange=start;$('shuffle').onclick=()=>{$('who').value='';start()};
+$('decode').onclick=()=>{
+ const t=Recognition.recover(answer);
+ $('decode').hidden=true;
+ $('recovered').innerHTML='<div class="label">Decoded reader '+num(t.id)+'</div>'+['Skip reversal','Change the positive sign','Swap positive children','Change the negative sign','Swap negative children'].map((v,i)=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid #ccd3c9;padding:7px 0">'+v+'<b>'+fmt(t.flags[i])+'</b></div>').join('')+'<p>The code below carries the five recovered settings. Use it to predict a fresh answer before asking the hidden reader.</p><pre>'+t.table+'</pre><select id="fresh" aria-label="Follow-up question">'+Interpreter.probes.map((p,i)=>'<option value="'+i+'">'+Trace.apply(p,'X')+'</option>').join('')+'</select><pre id="forecast"></pre><button id="compare">Reveal and compare</button><p id="actual"></p>';
+ let expected;
+ function refresh(){expected=Recognition.predict(answer,Interpreter.probes[+$('fresh').value]);$('forecast').textContent='Prediction   '+expected;$('actual').textContent='';$('compare').hidden=false}
+ $('fresh').onchange=refresh;refresh();
+ $('compare').onclick=()=>{const got=Interpreter.observe(Interpreter.probes[+$('fresh').value],id);$('actual').textContent='Reader '+num(id)+' returned '+got+'. '+(got===expected&&id===t.id?'The table and the answer both match.':'Mismatch.');$('compare').hidden=true}
+};
+$('families').innerHTML=Object.entries(Recognition.classes()).map(([a,ids])=>'<div style="border-top:1px solid #bcbfb6;padding:13px 0"><code>'+a+'</code><br><small>'+ids.map(num).join(' · ')+'</small></div>').join('');
+start()
+}
+
+const book=[["The split we already live", "Recognition", "You reach for a familiar name. For a moment, the person in front of you disappears.", [["The gap in self", "Someone you love begins a sentence and you finish it for them. You know the story. You were there. Then they say, quietly, “That isn’t what I was going to say.”", "In that pause there are two people to meet. One is the person you remember. The other is the person who can still surprise you. Memory lets you recognise someone across a crowded room. The same gift can make it difficult to hear a sentence they have never said before.", "The distance between a person and your account of them is the first gap in this book. You can test for it today. Ask someone what has changed since the last time you asked, and let them finish."], ["Love, control and freedom", "A parent keeps the house quiet so a child can practise the piano. A year later the child wants to stop. What exactly has the parent been protecting?", "Care began as attention to an interest. Somewhere along the way it may have become an investment in an identity. The words “you love music” can be both a faithful memory and a way of silencing a present answer.", "Here love means allowing the answer to change while remaining available to hear it. That is an ethical choice. No equation in this book can make it for us."], ["What a warning protects", "A letter arrives from an address you once dreaded. Before you open it, you have already supplied the first line.", "A remembered pattern can organise the present around an event that has yet to happen. Try separating three sentences. What did I see? What did I expect? What would let me revise that expectation? The three answers may differ.", "This is an invitation to notice a distinction in ordinary experience. A person owes no one an explanation of a painful experience, including themselves."], ["The gap in society", "An attendance register records an absence. It has no column for the cancelled bus, the flooded road or the aunt who needed help getting out of bed.", "The register did one job correctly. A later decision may ask it to do a second job for which it carries no evidence. A count of missed days quietly becomes a judgement about commitment.", "One practical test of a system is to follow a correction all the way through it. If the explanation is attached to the record, does it reach the person who makes the decision?"], ["The gap in knowledge", "You call a cup empty. Someone pours out a little water. A chemist might point to the air inside. Which of you was mistaken?", "An answer depends on the test. Empty of tea, empty of liquid and empty of matter ask three different questions. We often omit the test because the people in the room already know it. A reader in another room may supply a different one.", "The next part takes this small difficulty to its limit. What could we mean by absolutely nothing, once even the room and the question have been set aside?"]]], ["The logic of absence", "Foundations", "What changes when we give an absence a name?", [["The blank page", "Imagine a sheet of paper with one word on it. Nothing. Now imagine a second sheet with no writing at all. Finally, set aside both sheets.", "The word is a mark. A blank sheet is a surface on which we can notice that a mark is missing. Absolute absence, taken literally, supplies neither surface nor witness. Our ability to speak about it belongs to the act of referring.", "This is why the later work introduces holding. H names the condition under which a reference can be kept in view. Assigning that work to absence itself would assume the very structure we were trying to account for."], ["One mark, two readings", "Draw a circle around everything you have agreed to consider. Ask what has been distinguished inside it. Now ask what has been left outside.", "Before a first distinction, the answers may sound alike. Nothing has been singled out. Nothing has been set beyond the whole. The questions still differ. One concerns differentiation, the other the scope of what we include.", "In the symbolic experiment we give the two roles a common mark, s. We write N₀ = E₀ = s. This is a decision about how to start a calculation. The use of N₀ for pure absence in another manuscript has a different type."], ["A description meets its limit", "Write a description of the page in front of you. Then add that description to the page. Something about the page has changed.", "In this example, describing belongs to the situation described. A second description can take account of the first. The framework calls the first refusal of a description to exhaust its subject rejection. The word has no implication of hostility.", "The typed expression Nₒ(Nᵢ) ≠ Nᵢ declares a difference between input and output. The scene on the page helps us read it. It cannot establish that every act of description behaves this way."], ["The first return", "Keep a record of a claim beside the objection to it. Tomorrow consider the pair together. A new objection might concern how you put them together in the first place.", "This is a motive for the recursion. Take the current expression Eₖ. Form its reversal Nₖ₊₁ = R(Eₖ). Keep the two in order as Eₖ₊₁ = B⁺(Eₖ, Nₖ₊₁). The result is available as the next input.", "One reading hears successive wholes being made. Another hears one whole being articulated more finely. The same written sequence admits both readings. You can run it in the symbolic seed."], ["What the seed already contains", "Watch the first step closely. We began with a mark, the ability to apply a rule, the idea of an ordered pair and a way to tell when two expressions agree.", "Even the sign = does work. It can mean identical spelling, equality after permitted rewrites, or equal answers to a particular test. The experiment keeps those questions separate.", "A fixed-point equation G ≃ Φ(G) asks for a structure consistent with a specified rule. We still owe a definition of Φ, a meaning for ≃ and a reason to expect a nontrivial solution. Writing the equation supplies none of the three."]]], ["The carrier of trace", "Continuity", "A melody can pass from one voice to another. What, exactly, has travelled?", [["What carries a promise", "Someone promises to water a neighbour’s plants. The promise passes from speech to a calendar to a key left with a friend.", "Each carrier preserves something and leaves something out. The calendar keeps the day. The key enables entry. The friend needs to know which pot cannot stand much water. A successful transfer depends on what the next person must actually do.", "A carrier is whatever sustains a distinction through a change we care about. To identify one, name the change and the test of continuity."], ["Rendering and resistance", "A map shows a footpath across the river. The bridge has gone.", "The map remains internally consistent. A traveller discovers the failure by approaching from the bank. Contact with something outside the representation supplies information the map could never obtain by inspecting its own legend.", "It matters where the report of the missing bridge goes. A correction that reaches only the traveller leaves the next walker with the same problem."], ["Strain as a signal", "Three people have agreed to take turns at a task. Every week one person quietly finishes what the others leave.", "The rota continues to balance on paper. The additional work has a carrier too. Ask who stays late, what else they give up and whether they can say that the arrangement is failing.", "Strain is a reason to look again. It does not identify its own cause. The person doing the work may have an explanation the schedule cannot contain."], ["An emotion in motion", "A friend says, “You’ve changed.” It could be an accusation, a relief or an expression of wonder. Try saying it each way.", "The words stay fixed while the relationship between speaker and listener shifts. In the framework, an emotion can be read as a clue to what an identity is trying to preserve. That is one possible reading among others.", "The listener gets to disagree with it. A useful interpretation gives them more room to speak."], ["What survives a change", "A class photo makes it easy to recognise a past self and difficult to decide what it means to be that same person now.", "Continuity of a name, a body, a responsibility and a way of seeing need different tests. A promise can remain binding even after a particular image of yourself has fallen away.", "You can say “I did that” without committing yourself to “I must always be that.” Repair needs the first sentence. Freedom may begin in the distance between the two."]]], ["The return as knowledge", "Inquiry", "What could change our account of what happened?", [["A test that can surprise us", "Put four cards face down. Two are red and two are black. Someone tells you the colour of your card. How many possibilities remain?", "A colour test groups together whatever it cannot distinguish. A second test that keeps the colour result and adds the suit can divide a group. It cannot join two cards whose colours already differ.", "The condition about keeping the first result matters. Replace colour with rank and a red seven may join a black seven. Adding a test and changing the question are different operations."], ["What proof buys", "Suppose reversal undoes itself. Suppose reversing a positive bundle gives the negative bundle of its reversed children. Can we reverse a negative bundle?", "Use the second rule on R(X) and R(Y). Each double reversal disappears, giving R(B⁺(R(X),R(Y))) = B⁻(X,Y). Reverse both sides. What remains is B⁺(R(X),R(Y)) = R(B⁻(X,Y)).", "The argument works wherever the operations are defined on a shared domain and both laws hold throughout it. An example at one stage would give us much less."], ["Recognition recognising itself", "A voice says it understands you. What would it take for that voice to hear the part of you it has missed?", "The conversation with Kashmir Shaivism began with recognition. Here we borrow a question from that encounter. Can attention include the activity of recognising, with all the history that activity brings? Try hearing the instant at which a familiar phrase becomes a familiar person.", "The comparison is philosophical. The symbols have their own definitions. They confer no authority to speak for a tradition, and a tradition need not endorse the symbols."], ["The right to answer", "Imagine a public service that records a need correctly and publishes it without asking the person concerned.", "Accuracy and permission have come apart. A statement can be true while the act of making it public imposes a cost. The research ledger asks what supports a statement. The action ledger asks who bears the consequences.", "A useful record of action includes a route to refusal, a named person who can respond and a practicable way to put a mistake right."], ["When a system speaks", "Ask a machine to summarise a disagreement. Then ask each participant which sentence they would change.", "The corrections make a useful object of study. Which side was made to sound certain? Which hesitation disappeared? Did a proposal become an agreement? Those are questions we can inspect line by line.", "The ability to generate an account of a point of view leaves the question of experience open. Keeping that question open need not delay the work of improving the account."]]], ["The deep register", "Research", "Here the argument slows down. Each conclusion has to say which assumptions paid for it.", [["A three-cycle, conditionally", "Move a marker around three seats in the order 0, 1, 2, 0. Write T for this move. If you only required a move away from the starting seat, two seats would have done.", "To get three, the rooted recurrence also excludes a return on the second move, requires a return eventually and chooses the smallest such orbit. Those conditions are doing real work.", "Now set x ∗ 0 = T(x). Require x ∗ (b ∗ 0) = (x ∗ b) ∗ 0 along the orbit. Each successive column must advance the previous one by one. The resulting rule is x ∗ y = x + y + 1 modulo 3. Its identity is 2."], ["A resemblance across domains", "A musical phrase returns to its starting note. A clock hand returns to twelve. Both can be drawn as a loop.", "To carry a conclusion across, say what the points stand for, what one step does and which equalities survive translation. A score can return to the same note at a different volume. A clock face does not record volume at all.", "The same caution applies to the threefold structures in the research. A common number of states is the beginning of a comparison."], ["A question about meaning", "At the first step, the symbolic expression contains both a mark and its reversal. Read bundling as Boolean OR. Then read it as AND.", "Under OR the new expression is true for either starting bit. Under AND it is false for either starting bit. Both readings respect the reversal rules if we also exchange the meanings of the two bundles.", "The tree keeps growing. Each reading has already settled. To establish that new meaning has appeared, we would have to say what new distinction an interpreter can now make."], ["The smallest allowed step", "Imagine a dial whose positions are equally spaced. Give the zero position weight zero. As you turn up a penalty for large departures, the smallest nonzero positions eventually win.", "The lattice model makes this precise with xₕ = 4 sin²(πh/N) and weight xₕ exp(−βxₕ/2). Zero is excluded for every finite β. The crossover between modes two and one is obtained by equating their positive weights.", "A result about that dial belongs to that model. A claim about nature needs a physical interpretation, a measurement procedure and a test that could go against it."], ["A correction that stays visible", "A file has the right name. Its numbers look right. Even the two versions of its text say the same thing. Yet an independent reader cannot reproduce the recorded checksum.", "That happened to a frozen protocol in this project. The encoding of a dash had changed. The corrected deposit restored the committed bytes. Repairing the record is a real accomplishment, and it tells us precisely what was preserved.", "A protocol specifies how a result will be judged. Verifying the protocol leaves the outcome of the experiment undecided."]]], ["Freedom of identity", "Return", "What becomes possible when a description can be corrected by the life it describes?", [["Care and capture", "Someone gives you a careful account of who you were when you needed help. You recognise every detail. Years later, the same account is still being used to decide what you can do.", "An accurate record can outlive its proper use. Ask which decisions still require it, when it should be reviewed and whose account can change the outcome.", "A beginning for care is to make room for the answer “that was true then.”"], ["Institutions that can listen", "A form offers an appeal. The office that hears it opens only during the hours in which the applicant cannot leave work.", "A formal route exists. Access depends on time, money and who can afford to wait. To test a promise of recourse, follow a person with the least time to spare through the ordinary steps.", "The test is simple to state. Can someone reach a person with authority to change the outcome before the harm becomes permanent?"], ["Technology and refusal", "A tool offers to remember what matters to you. It works so well that you stop noticing when a preference has become a default.", "Try withdrawing a single preference. Does it disappear from tomorrow’s recommendation? Can you see what was inferred from it, and can you undo that inference too?", "We can design for a relationship that changes. A useful tool can show where it got an idea, how to change it and what will happen if you walk away."], ["A shared world", "A map of needs can tell a volunteer where help has been requested. It may also give a false impression of certainty if last year’s population is paired with this year’s service count.", "Each number needs a place, a period, a definition and a source. A missing figure should remain visibly missing. An estimate of work needs its assumptions, and an offer of help must be voluntary.", "The ethical reason for making such a map belongs here. Its figures belong in a separate body of evidence, answerable to the people represented."], ["The unclaimed center", "Return to the person whose sentence you finished at the beginning of the book. Imagine letting the silence last a little longer.", "You are still carrying a history. You can remember what happened, keep a promise and repair something you did. You can also hear a sentence for which that history gave you no preparation.", "There is a small freedom in being able to say, with affection and real curiosity, “I thought I knew what you meant. Please go on.”"]]]], docs=[], claims=[], $=id=>document.getElementById(id),page=$('page'),num=x=>String(x).padStart(2,'0'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),row=(n,t,url,meta='')=>'<a class="row" href="#'+url+'"><small>'+n+'</small><div>'+esc(t)+'<div class="tags">'+esc(meta)+'</div></div><span>↗</span></a>';
+function cover(){let a='<svg viewBox="0 0 500 500" role="img" aria-label="Two sets of fine circular traces meet at a single red point">';for(let i=0;i<66;i++){let r=26+i*2.89;a+='<ellipse cx="250" cy="250" rx="'+r+'" ry="'+(r*.46)+'" transform="rotate('+i*2.65+' 250 250)" fill="none" stroke="'+(i<33?'#29686b':'#594c78')+'" stroke-width=".9"/>'}return a+'<circle cx="250" cy="250" r="7" fill="#c45230"/></svg>'}
+function toc(){return book.map(([t,g,l,c],i)=>row(num(i+1),t,'part/'+i,g+'   ·   '+c.length+' chapters')).join('')}
+function part(i){let [t,g,l,c]=book[i];page.innerHTML='<article class="article"><div class="label">Part '+num(i+1)+' / '+g+'</div><h1>'+t+'</h1><p class="lead"><i>'+l+'</i></p>'+c.map(([h,...ps],j)=>'<h3><small>'+num(5*i+j+1)+'</small> &nbsp;'+h+'</h3>'+ps.map(p=>'<p>'+p+'</p>').join('')).join('')+'<div class="flex"><a href="#book">Contents</a><a href="#'+['relations','seed','relations','evidence','seed','evidence'][i]+'">Explore the research</a><a class="button" href="#'+(i<5?'part/'+(i+1):'home')+'">'+(i<5?'Next part':'Return')+' →</a></div></article>'}
+function seed(){page.innerHTML='<section><div class="label">Experiment 01 · Ordered expressions</div><h1>The symbolic seed</h1><p class="lead">Hold a mark. Reverse it. Keep the two together. Now treat the pair as a single expression and repeat.</p><p>We start with N₀ = E₀ = s. The mark stands for a reference already made. R reverses, B⁺ binds in order, and B⁻ is its complementary operation. This calculation assumes the mark and the rules.</p><div class="flex"><button id="prev" aria-label="Previous stage">−</button><label for="step" id="stage"></label><input id="step" type="range" min="0" max="10" value="2"><button id="next" aria-label="Next stage">+</button></div><div id="state" aria-live="polite"></div><details><summary>Why the complementary rule follows</summary><p>Assume total operations on a common domain. R(R(x)) = x and R(B⁺(x,y)) = B⁻(R(x),R(y)). Substitute R(x), R(y) for x, y. Applying R once more gives R(B⁻(x,y)) = B⁺(R(x),R(y)). Order is preserved. No commutation or reassociation is allowed.</p><p>The first calculation pushes reversal down to the leaves. The second maintains a pair (P,Q) starting at (s,R(s)) and updates it to (B⁺(P,Q), B⁻(Q,P)). If Q = R(P), the distribution rule gives that same relation at the next stage. Thus the outputs agree by induction.</p></details><p><a href="#trace">Use the rule as its own input →</a></p><h2>Try an expression</h2><div class="flex"><input class="wide" id="expr" aria-label="Expression" value="R(B-(s,R(s)))"><label>Value of s <select id="bit"><option>0</option><option>1</option></select></label><button id="use">Use current E</button></div><pre id="res"></pre><p>In the first reading B⁺ means OR and B⁻ means AND. In the second they exchange jobs. R complements a bit in both. Different syntax can give the same answer. The interpretation is supplied separately.</p><h2>Branch beyond the path</h2><p>Apply every operation to all available ordered inputs, then remove identical normal forms. Pick a depth and inspect a new expression.</p><div class="flex"><select id="depth" aria-label="Branch depth">'+Seed.branch(3).map(x=>'<option value="'+x.depth+'">Depth '+x.depth+' · '+x.total+' total</option>').join('')+'</select><button id="sample">Next example</button></div><pre id="example"></pre><a href="#relations">Follow the signs into relations →</a></section>';
+let rows=Seed.run(10),step=$('step'),show=()=>{let k=+step.value,r=rows[k];$('stage').textContent='Stage '+k+' / 10';$('prev').disabled=k===0;$('next').disabled=k===10;$('state').innerHTML='<div class="split"><div class="panel blue"><b>01 · Roles</b><p>N′ = R(E) &nbsp; E′ = B⁺(E,N′)</p><pre>N = '+r.rawN+'\nE = '+r.rawE+'</pre></div><div class="panel violet"><b>02 · Oriented bundles</b><p>Push reversals down to the leaves.</p><pre>N = '+r.n+'\nE = '+r.e+'</pre></div></div><div class="label">'+(r.equal?'✓ Both normal forms agree':'Mismatch')+' · '+2**k+' leaves · '+(2**k-1)+' bundles · '+r.nodes+' shared expression nodes</div><p>Each step doubles the written leaves. From step one, half are s and half are R(s). The number of meanings need not double.</p>'};step.oninput=show;for(let [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{step.value=+step.value+d;show()};show();
+function calc(){try{let x=$('expr').value,b=+$('bit').value;$('res').textContent='Normal form   '+Seed.normalize(x)+'\nOR reading    '+Seed.read(x,'union',b)+'\nAND reading   '+Seed.read(x,'intersection',b)}catch(e){$('res').textContent=e.message}}$('expr').oninput=$('bit').onchange=calc;$('use').onclick=()=>{$('expr').value=rows[step.value].rawE;calc()};calc();let l=Seed.branch(3),j=0;function example(){let ar=l[$('depth').value].terms;$('example').textContent=ar.length+' new forms · '+ar[j++%ar.length]}$('sample').onclick=example;$('depth').onchange=()=>{j=0;example()};$('depth').value=2;example()}
+function relations(){page.innerHTML='<section class="article"><div class="label">Experiment 02 · Composition</div><h1>When do two parts separate?</h1><p>Read left as 0 and right as 1 in the expanded tree. Each right turn reverses the sign. The sign of a leaf depends on the parity of its address. Each new row appends a flipped copy of the last.</p><div id="stripes"></div><p>At depth k the tree has 2ᵏ leaves and 2ᵏ − 1 internal bundles. The counts 1, 3, 7, 15, 31 have the Mersenne form. Fifteen already shows why the form alone cannot guarantee primality.</p><h2>Change one relationship</h2><p>Choose a rule for two bits x and y. Each cell gives the amplitude at one address in units of ½. Rows vary x, columns vary y.</p><select id="phase" aria-label="Phase rule"><option>Independent · x + y</option><option>Coupled · xy</option><option>Parity plus coupling · x + y + xy</option></select><div id="matrix" aria-live="polite"></div><p>A product of two one-bit amplitudes has proportional rows. A nonzero determinant rules that out. In these coupled examples the rows are orthogonal and equally long, so the chosen pure two-qubit state is maximally entangled.</p><p>Compare parity with parity plus coupling to flip just the 11 cell. Moving directly from parity to xy changes three signs, equivalent to one flip up to an overall sign.</p><h2>What makes a neighbour?</h2><p>A binary address can be ordered by value or by the number of bits that change. From 011 to 100 the first distance is one and the second is three. The tree supplies addresses. A choice of adjacency supplies geometry.</p><p>The complex amplitudes, tensor decomposition and joint phase are additional assumptions. Physical space, gravity and the dynamics of a universe remain open questions.</p><a href="#evidence">Check the evidence →</a></section>';
+let a=[1];for(let k=0;k<=6;k++){ $('stripes').innerHTML+='<div style="display:flex;gap:1px;margin:3px 0">'+a.map(v=>'<span style="flex:1;height:16px;background:'+(v>0?'#205e60':'#c05636')+'"></span>').join('')+'</div>';a=a.concat(a.map(v=>-v))}function matrix(){let i=$('phase').selectedIndex,v=[0,1,2,3].map(j=>{let x=j>>1,y=j%2;return (-1)**([x+y,x*y,x+y+x*y][i])}),det=(v[0]*v[3]-v[1]*v[2])/4;$('matrix').innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:18px 0">'+v.map((s,j)=>'<div style="padding:18px;color:white;background:'+(s>0?'#205e60':'#a54329')+'">'+j.toString(2).padStart(2,'0')+' &nbsp; '+(s>0?'+':'−')+'½</div>').join('')+'</div>Determinant '+det+' · '+(det?'Entangled':'Separable')}$('phase').onchange=matrix;matrix();graph()}
+function evidence(){page.innerHTML='<section><div class="label">Evidence and corrections</div><h1>What follows?</h1><p>Each entry separates the result from the conditions that support it. A finished record may document a negative result.</p>'+[
+['The first mark · Assumption','Nₒ(Nᵢ) ≠ Nᵢ is a typed starting point. The alternate account H(N₀) ≠ N₀ places reference at the level of holding. The seed s already has a role. Pure absence performs no operation.'],
+['Three roles · Conditional','A two-cycle also moves away from its starting point. Excluding a two-step return and requiring minimal recurrence gives a three-cycle. Extending it to a table requires Right Source Coherence. See the <a href="https://github.com/2811pratyushbhatnagar-spec/promise-bounded-ai/blob/3b766310211ad072232a22fac91288d2ab0f5598/04_source_formal/gate-d-dependency-ledger-v0.1.md">Gate D ledger</a>.'],
+['Observation · Exact within the model','Define equivalent objects by equality of their test results. If the old results are retained, equality of the extended lists implies equality of the old lists by projection. Replacing tests can destroy this implication.'],
+['Finite physics · Limited scope','For xₕ = 4 sin²(πh/N), the weights xₕ exp(−βxₕ/2) of modes 1 and 2 coincide at 2 log(x₂/x₁)/(x₂ − x₁) for N ≥ 5. The forbidden zero mode is separate. This calculation gives no continuum theory.'],
+['Research freeze · Corrected','The <a href="https://github.com/2811pratyushbhatnagar-spec/begin-at-nothing/issues/1#issuecomment-4703778964">corrected B1b record</a> preserves a preregistration. Eight ZIP members match the manifest. An experimental outcome would need separate evidence.'],
+['Care · Ethical commitment','The action ledger asks what cost an action displaces and who can challenge it. Its three levels are light touch, full review and escalation. The commitment to repair requires a human choice.']
+].map(([h,p])=>'<details open><summary>'+h+'</summary><p>'+p+'</p></details>').join('')+claims.map(c=>'<details><summary>'+esc(c.id+' · '+c.title)+'</summary><small>'+esc(c.band+' / '+c.status)+'</small>'+[c.claim,c.assumptions,c.evidence,c.limit].map(s=>'<p>'+esc(s)+'</p>').join('')+c.sources.map(k=>'<a href="#doc/'+k+'">'+esc(k)+'</a> ').join('')+'</details>').join('')+'</section>'}
+function graph(){
+let box=document.createElement('div');$('matrix').parentElement.insertBefore(box,$('matrix').parentElement.lastElementChild);
+box.innerHTML='<h2>Build a neighbourhood</h2><p>Split four labelled points into two pairs, A B and C D. Change the links below. Watch how many single-edge steps it takes to reach each point from A.</p><div class="flex" id="edges"></div><div id="result" aria-live="polite"></div><p>For the graph state, give each bit string the same magnitude ¼ and flip its sign once per linked pair of 1s. Only links across the cut affect entanglement. Count the independent rows of the crossing matrix using binary arithmetic. This rank r gives 2ʳ equal Schmidt weights, each 1/2ʳ, and r bits of entropy.</p><details><summary>Why the rank works</summary><p>Links within either side change only local signs. For a left address x the remaining row over right addresses y has signs (−1) raised to xᵀMy. Two such rows agree if their binary labels xᵀM agree. Otherwise flipping one differing coordinate pairs each positive contribution to their inner product with a negative one. There are 2ʳ distinct orthogonal rows, each repeated equally often.</p><p>A path with edges AB, BC and CD gives one bit across this cut. Add AD to get two. Then add AC and BD to get one again. More links can reduce the rank. Connectivity and entanglement measure different things.</p></details><p>One edge per tick is an imposed propagation rule. It gives a finite speed in graph steps by construction. A physical speed, metric or gravitational law would require further evidence.</p>';
+let pairs=['AB','AC','AD','BC','BD','CD'],letters='ABCD';
+$('edges').innerHTML=pairs.map((p,i)=>'<label><input type="checkbox" '+([0,3,5].includes(i)?'checked':'')+'>'+p+'</label>').join('');
+function update(){let b=[...$('edges').querySelectorAll('input')].map(x=>+x.checked),{d,rank:r}=graphData(b);let svg='<svg viewBox="0 0 360 180" id="graphic" role="img" aria-label="Selected graph links"><path d="M180 0 V180" stroke="#888" stroke-dasharray="3 5"/>';let x=[60,60,300,300],y=[38,142,38,142];
+pairs.forEach(([a,c],i)=>{if(!b[i])return;let u=letters.indexOf(a),v=letters.indexOf(c);svg+='<line x1="'+x[u]+'" x2="'+x[v]+'" y1="'+y[u]+'" y2="'+y[v]+'" stroke="#647674" stroke-width="2"/>'});
+for(let i=0;i<4;i++)svg+='<circle cx="'+x[i]+'" cy="'+y[i]+'" r="20" fill="'+(i<2?'#205e60':'#a54329')+'"/><text x="'+x[i]+'" y="'+(y[i]+6)+'" text-anchor="middle" fill="white">'+letters[i]+'</text>';
+$('result').innerHTML=svg+'</svg><pre>Steps from A   '+d.map((v,i)=>letters[i]+' '+(v===99?'∞':v)).join('  ')+'\nCrossing rows  ['+b[1]+' '+b[2]+']  ['+b[3]+' '+b[4]+']\nEntropy        '+r+' bit'+(r===1?'':'s')+' · '+2**r+' equal weights</pre>'}
+$('edges').onchange=update;update()}
+
+
+function route(){let [v,k]=location.hash.slice(1).split('/');document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.hash==='#'+v));if(v==="recognise")recognisePage();else if(v==="interpreter")interpreterPage();else if(v==="trace")tracePage();else if(v==="verify")verifyPage();else if(v==='book')page.innerHTML='<section><div class="label">Contents · 30 chapters</div><h1>The Gap That Reveals</h1>'+toc()+'</section>';else if(v==='part'&&book[+k])part(+k);else if(v==='seed')seed();else if(v==='relations')relations();else if(v==='evidence')evidence();else if(docs.length&&v==='paths')paths();else if(docs.length&&v==='library')library();else if(docs.length&&v==='doc')readDoc(k);else if(v==='encounter')encounter();else if(v==='apply')applySheet();else if(v==='express')express();else if(v==='investigate')investigate();else front();page.focus({preventScroll:true});window.scrollTo(0,0)}
+window.onhashchange=route;route()
+</script></html>
