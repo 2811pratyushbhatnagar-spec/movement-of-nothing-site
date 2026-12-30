@@ -1,4 +1,4 @@
-# Movement of Nothing • Reproduction kit 1.2
+# Movement of Nothing • Reproduction kit 1.3
 
 Pratyush Bhatnagar · AI-assisted reading and research draft · 30 December 2026
 
@@ -56,3 +56,13 @@ In reproduce.cjs the interpreter object exports table, loadTable, fold, observe,
     node -e "const I=require('./reproduce.cjs').Interpreter; console.log(I.match([I.probes[0]],0), I.match([I.probes[2]],0))"
 
 For the actual ordered original probe the two negative flags are free, giving [0,8,16,24]. The nested result is [0]. The four survivors for all Boolean tests are [0,4,16,20].
+
+## Blind trial
+
+On the home screen choose **Try a blind trial**. Look for the single leaf at the first fork, then the one at the second fork. Recover the table, pick a different instruction and compare the prediction with the hidden reader. Try reader 01, which skips reversal, to see why a fork with two identical leaves hides ordering.
+
+To run a fixed example from the terminal, use
+
+    node -e "const {Recognition:R,Interpreter:I}=require('./reproduce.cjs'); const a=I.observe(R.probe,23); console.log(a,R.recover(a),R.predict(a,I.probes[0]))"
+
+See proof.md for the scope and minimum-size argument. The JSON field recognition includes the cumulative raw program counts and numbers of distinguishing probes at heights zero through three. The profiles group readers by their answers to the two Boolean tests.

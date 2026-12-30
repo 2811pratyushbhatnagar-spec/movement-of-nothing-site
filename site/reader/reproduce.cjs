@@ -307,6 +307,77 @@ const Interpreter=(()=>{
  return Object.freeze({table,loadTable,fold,observe,match,probes,check});
 })();
 
+// One observation determines the five choices in this particular family.
+const Recognition=(()=>{
+ const X='X',probe=['+',['R',X],['-',X,['+',X,X]]];
+ const ids=Array.from({length:32},(_,i)=>i);
+ function recover(answer){
+  // Inspect only the answer. No target id or lookup table is supplied.
+  if(typeof answer!=='string'||answer.length>64)throw Error('Expected one four-leaf answer');
+  let i=0;
+  function read(depth){
+   if(depth>3)throw Error('Unexpected depth');
+   for(const mark of ['R(s)','s'])if(answer.startsWith(mark,i)){i+=mark.length;return {mark}}
+   let sign=answer.slice(i,i+2);i+=2;
+   if(!['B⁺','B⁻'].includes(sign)||answer[i++]!=='(')throw Error('Expected a bundle');
+   const l=read(depth+1);if(answer[i++]!==',')throw Error('Expected comma');
+   const r=read(depth+1);if(answer[i++]!==')')throw Error('Expected closing parenthesis');
+   return {sign,l,r};
+  }
+  const root=read(0);
+  function split(t){
+   if(!t.sign||!!t.l.mark===!!t.r.mark)throw Error('Expected one leaf and one branch');
+   return t.l.mark?[false,t.l,t.r]:[true,t.r,t.l]
+  }
+  const [pSwap,leaf,mid]=split(root),[mSwap,next,last]=split(mid);
+  if(i!==answer.length||next.mark!=='s'||last.sign!==root.sign||last.l.mark!=='s'||last.r.mark!=='s')throw Error('Answer outside this model');
+  const flags=[leaf.mark==='s',root.sign==='B⁻',pSwap,mid.sign==='B⁺',mSwap];
+  const id=flags.reduce((n,b,j)=>n+(Number(b)<<j),0);
+  return {id,flags,table:Interpreter.table(id)}
+ }
+ function predict(answer,program,input='s'){
+  return Interpreter.fold(Trace.pack(program),input,recover(answer).table)
+ }
+ function classes(){
+  const m=new Map();
+  for(let i of ids){
+   const key=Interpreter.probes.slice(0,2).map(p=>Interpreter.observe(p,i,true)).join(' / ');
+   if(!m.has(key))m.set(key,[]);m.get(key).push(i)
+  }
+  return Object.fromEntries(m)
+ }
+ function check(){
+  let programs=[X],counts=[],winners=[],comparisons=0;
+  for(let h=0;h<=3;h++){
+   if(h){let prev=programs;programs=[X,...prev.map(x=>['R',x])];for(let op of ['+','-'])for(let x of prev)for(let y of prev)programs.push([op,x,y])}
+   counts.push(programs.length);
+   winners.push(programs.filter(p=>new Set(ids.map(i=>Interpreter.observe(p,i))).size===32).length)
+  }
+  for(let id of ids){
+   const answer=Interpreter.observe(probe,id),state=recover(answer);
+   if(state.id!==id)throw Error('Recovery '+id);
+   // Compare to a separately defined recursive interpretation on the raw program.
+   function expected(p){
+    if(p===X)return 's';
+    let a=expected(p[1]);
+    if(p[0]==='R')return (id&1)?a:'R('+a+')';
+    let b=expected(p[2]),plus=p[0]==='+';
+    if(id&(plus?4:16))[a,b]=[b,a];
+    return (plus!==!!(id&(plus?2:8))?'B⁺':'B⁻')+'('+a+','+b+')'
+   }
+   for(let p of programs){
+    if(JSON.stringify(p)===JSON.stringify(probe))continue;
+    if(Interpreter.fold(Trace.pack(p),'s',state.table)!==Seed.normalize(expected(p)))throw Error('Prediction '+id);
+    comparisons++
+   }
+  }
+  const profiles=classes();
+  if(winners.slice(0,3).some(Boolean)||!winners[3]||Object.values(profiles).map(g=>g.length).sort((a,b)=>a-b).join()!=='4,4,4,4,16')throw Error('Separation count');
+  return {probe:Trace.apply(probe,'X'),identified:32,counts,winners,comparisons,profiles}
+ }
+ return Object.freeze({probe,recover,predict,classes,check});
+})();
+
 // Standalone finite checks. The same functions drive the browser and Node runs.
 function graphData(b){
  const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],d=[0,99,99,99];
@@ -355,7 +426,7 @@ function reproduce(){
  }
  check(distribution.join()==='4,36,24','Entropy totals');
  check(graphs.filter(g=>!g.stepsFromA.includes(null)).length===38,'Connected graphs');
- return {edition:'1.2',selfTrace:Trace.check(),interpreter:Interpreter.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
+ return {edition:'1.3',selfTrace:Trace.check(),interpreter:Interpreter.check(),recognition:Recognition.check(),stages,rawTerms:raw.length,normalForms:counts,readingChecks:4*raw.length,cut:'AB | CD',order:edges,countsByEntropy:distribution,connected:38,graphs};
 }
-if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace,Interpreter};
+if(typeof module!=='undefined' && module.exports)module.exports={graphData,reproduce,Trace,Interpreter,Recognition};
 if(typeof require==='function' && typeof module!=='undefined' && require.main===module)console.log(JSON.stringify(reproduce(),null,2));

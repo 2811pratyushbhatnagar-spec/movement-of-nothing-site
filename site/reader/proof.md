@@ -138,3 +138,26 @@ Try B⁺(X,B⁻(X,R(X))). The outer children have sizes one and two, fixing the 
 For a Boolean comparison use both values of s in both dual readings. At each join, either OR or AND gives the same answer after swapping children. Induction shows that neither order flag can ever be observed with these tests. For the reference table the positive probe yields 1100 and the negative one yields 0011. Skipping reversal would give 0101 for each. With reversal established, exchanging either sign changes the relevant probe. Thus exactly four tables agree with 00 on all Boolean observations in this family.
 
 The checks compare an independent direct traversal against substitution on 37 programs and four inputs, confirm reference replay through depth ten and test simultaneous swaps across all 32 tables and 37 programs. The arbitrary-depth conclusions above rely on the arguments, not on a finite sample.
+
+
+## A shortest single probe for all 32 readers
+
+Assume one free variable X, one shared input s, the 32 tables specified above, and exact access to the ordered normal tree. Each reader uses the same settings throughout. A probe is a raw instruction tree, evaluated before the common normalization. The observation excludes the traversal log, table number and runtime.
+
+**Claim.** One probe identifies every table. Minimum leaf count is four, minimum total syntax nodes eight and minimum height three (X has height zero). One expression reaches all three minima.
+
+    B⁺(R(X), B⁻(X, B⁺(X,X)))
+
+Read the answer from its outermost fork down its long branch.
+
+1. The outer sign reveals the positive sign choice. The one-leaf child starts on the left, so its observed position reveals the positive swap. That leaf is s precisely when reversal was skipped.
+2. The next sign reveals the negative sign choice. This fork also starts with a one-leaf child on the left, so its position reveals the negative swap.
+3. The last pair must have the outer sign and two s children. The second single leaf must be s. These redundant features allow the decoder to reject some incompatible observations. They do not certify that an arbitrary source belongs to this family.
+
+There is no reversal above a join here. The common normalization therefore leaves these five observations intact. The decoder reconstructs the settings directly from the answer, then encodes those settings and interprets new programs. It receives no hidden table number.
+
+**Lower bound.** Restrict attention to the 16 tables that skip reversal. At every cherry (two leaf children after ignoring unary nodes) both children give s. Swapping at such a join cannot be observed. To distinguish every table, each of the two written join signs needs a non-cherry occurrence. With at most three leaves a full binary tree has at most one non-cherry. With height at most two only the root could be one. Four leaves require three joins, and at least one reversal is required to distinguish skipping from applying reversal. This proves all three lower bounds, even with arbitrarily many redundant unary operations in the leaf-count argument.
+
+**What is lost when only bits are recorded?** For each probe record OR with s = 0 then 1, followed by AND with s = 0 then 1, using the dual operation for negative joins. By induction, when reversal is skipped every subtree returns its starting bit. All 16 such tables are indistinguishable. For the remaining tables commutativity removes the two order choices. The positive and negative probes pairing X with R(X) detect both sign choices and distinguish these tables from those skipping reversal. Thus the exact partition over all probes has sizes 16, 4, 4, 4 and 4. This strengthens the earlier conclusion about reader 00.
+
+**Enumeration.** With h measured from a leaf, the number of raw programs satisfies a₀ = 1 and aₕ₊₁ = 1 + aₕ + 2aₕ². Of the 2,776 programs through height three, 480 give distinct ordered answers across all 32 tables. The decoder is tested on the single displayed probe. For each recovered table its predictions for the other 2,775 programs are compared with a second evaluator that works directly on the raw program. Both use the same normalizer. These 88,800 comparisons are consistency checks within the model, not independent evidence about minds or physical systems.
